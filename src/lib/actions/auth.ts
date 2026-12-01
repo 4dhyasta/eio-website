@@ -47,8 +47,8 @@ export async function signInAction(_previous: AuthState, formData: FormData): Pr
   const password = String(formData.get("password") ?? "");
   if (!validateUsername(username) || !password) return { error: "Username atau password salah." };
 
-  const admin = await getSupabaseAdmin();
-  const { data: profile, error: profileError } = await admin
+  const supabase = await getSupabaseServer();
+  const { data: profile, error: profileError } = await supabase
     .from("profiles")
     .select("id")
     .eq("username", username.toLowerCase())
@@ -63,13 +63,13 @@ export async function signInAction(_previous: AuthState, formData: FormData): Pr
     return { error: "Username atau password salah." };
   }
 
+  const admin = await getSupabaseAdmin();
   const { data: authUser, error: userError } = await admin.auth.admin.getUserById(profile.id);
   if (userError || !authUser.user.email) {
     console.error("Login failed: Auth user lookup failed.", { code: userError?.code });
     return { error: "Username atau password salah." };
   }
 
-  const supabase = await getSupabaseServer();
   const { error } = await supabase.auth.signInWithPassword({
     email: authUser.user.email,
     password,

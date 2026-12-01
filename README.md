@@ -25,18 +25,6 @@ Refresh the available wiki article links with `npm run sync:wiki-pages`; this re
 
 The dashboard uses Discord's official server widget, which shows live online members and the join button. In Discord, enable **Server Widget** in the server settings and choose a widget invite channel. Copy the server ID (enable Developer Mode, then right-click the server and choose **Copy Server ID**) and set `NEXT_PUBLIC_DISCORD_SERVER_ID` in `.env.local`. Restart `npm run dev` after changing local environment variables. The widget is disabled in the preview until a valid ID is configured.
 
-## First admin
-
-Register your account, then run this in Supabase SQL Editor, replacing the username:
-
-```sql
-update public.profiles
-set role = 'admin'
-where username = lower('your_username');
-```
-
-Role changes are blocked for regular accounts by a database trigger and row-level security. The service-role key is used only on the server to resolve username login to the internal Supabase Auth identity. Tower and completion writes pass through authenticated requests and admin RLS policies.
-
 ## Completion verification
 
 The app does not scrape Roblox or claim automatic completion detection. Admins review evidence and record verified clears from `/admin`. Only verified completion rows contribute to player rankings and victor counts.

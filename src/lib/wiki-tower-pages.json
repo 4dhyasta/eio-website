@@ -1,0 +1,2620 @@
+[
+  {
+    "gameCode": "CSCD",
+    "sourceId": 7,
+    "name": "Tower of Unsettling Heights",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Unsettling_Heights",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 49,
+    "name": "Tower of Vacant Hindrances",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Vacant_Hindrances",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 52,
+    "name": "Tower of The Roof's Pique",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_The_Roof's_Pique",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 66,
+    "name": "Tower of Minimal Obstacles",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Minimal_Obstacles",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 67,
+    "name": "Tower of Increasing Intensity",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Increasing_Intensity",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 68,
+    "name": "Tower of Two To One",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Two_To_One",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 69,
+    "name": "Tower of Hellish Rouge",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Hellish_Rouge",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 70,
+    "name": "Tower of Difficulty Breezing",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Difficulty_Breezing",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 71,
+    "name": "Tower of Baleful Impedes",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Baleful_Impedes",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 72,
+    "name": "Tower of Clean Glass",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Clean_Glass",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 73,
+    "name": "Tower of Abysmal Wrath",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Abysmal_Wrath",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 74,
+    "name": "Tower of Circuits and Lasers",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Circuits_and_Lasers",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 75,
+    "name": "Tower of Underlying Grief",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Underlying_Grief",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 76,
+    "name": "Tower of Raspy Cascades",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Raspy_Cascades",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 77,
+    "name": "Tower of Uttermost Antagonism",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Uttermost_Antagonism",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 78,
+    "name": "Tower of THE FOREBODING WALL",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_THE_FOREBODING_WALL",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 79,
+    "name": "Tower of Shattered Resolve",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Shattered_Resolve",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 80,
+    "name": "Tower of Lunar Expansion",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Lunar_Expansion",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 82,
+    "name": "Tower of Intricate Precision",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Intricate_Precision",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 84,
+    "name": "Tower of Insensible Affliction",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Insensible_Affliction",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 85,
+    "name": "Tower of Two Sided Misery",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Two_Sided_Misery",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 86,
+    "name": "Tower of Agonizing Demise",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Agonizing_Demise",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 87,
+    "name": "Tower of Lavish Thrones",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Lavish_Thrones",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 88,
+    "name": "Tower of Wayward Venture",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Wayward_Venture",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 89,
+    "name": "Tower of Mauve Attestations",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Mauve_Attestations",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 90,
+    "name": "Tower of Inferno Galore",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Inferno_Galore",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 91,
+    "name": "Tower of Gelidity",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Gelidity",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 92,
+    "name": "Tower of Ruthless Royal Architecture",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Ruthless_Royal_Architecture",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 93,
+    "name": "Tower of Thin Mints",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Thin_Mints",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 94,
+    "name": "Tower of Unorthodoxy",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Unorthodoxy",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 95,
+    "name": "Tower of Necrotic Incantation",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Necrotic_Incantation",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 97,
+    "name": "Tower of Pulsating Ambition",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Pulsating_Ambition",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 98,
+    "name": "Tower of Jocundigluey",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Jocundigluey",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 99,
+    "name": "Tower of Jabberwock Jagger",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Jabberwock_Jagger",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 100,
+    "name": "Tower of Thje Wall",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Thje_Wall",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 101,
+    "name": "Tower of Futile Perusal",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Futile_Perusal",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 102,
+    "name": "Tower of Lucas Penteado",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Lucas_Penteado",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 104,
+    "name": "Steeple of Jack o' Lament",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Steeple_of_Jack_o'_Lament",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 105,
+    "name": "Steeple of Present Stairs",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Steeple_of_Present_Stairs",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 106,
+    "name": "Steeple of Unwrapping Rituals",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Steeple_of_Unwrapping_Rituals",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 107,
+    "name": "Steeple of Wandering Willow",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Steeple_of_Wandering_Willow",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 108,
+    "name": "Steeple of Fervent Festivities",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Steeple_of_Fervent_Festivities",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 109,
+    "name": "Tower of Festive Affairs",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Festive_Affairs",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 110,
+    "name": "Tower of Cata4",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Cata4",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 213,
+    "name": "Tower of Prolific Gardens",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Prolific_Gardens",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 236,
+    "name": "Tower of Thje Corner",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Thje_Corner",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 266,
+    "name": "Tower of Colossal Crossroad Climbing",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Colossal_Crossroad_Climbing",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 280,
+    "name": "Tower of Against All Odds",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Against_All_Odds",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 412,
+    "name": "Tower of Silly Furry",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Silly_Furry",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 418,
+    "name": "Steeple of Xei Pei Disagreement",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Steeple_of_Xei_Pei_Disagreement",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 424,
+    "name": "Tower of Wacky Truss Destruction",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Wacky_Truss_Destruction",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 437,
+    "name": "Tower of Under The Limit",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Under_The_Limit",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 475,
+    "name": "Tower of Fragile Salvation",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Fragile_Salvation",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 495,
+    "name": "Citadel of Descent Into Exile",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Citadel_of_Descent_Into_Exile",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 505,
+    "name": "Tower of Qwerty Uiop",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Qwerty_Uiop",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 526,
+    "name": "Tower of Silly String",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Silly_String",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 531,
+    "name": "Tower of Flattened Uprising",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Flattened_Uprising",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 570,
+    "name": "Tower of Unfair Punishment",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Unfair_Punishment",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 597,
+    "name": "Steeple of Obeliscolychny",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Steeple_of_Obeliscolychny",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 599,
+    "name": "Steeple of Lemon Summer",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Steeple_of_Lemon_Summer",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 604,
+    "name": "Tower of The Homefinder",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_The_Homefinder",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 669,
+    "name": "Tower of Thinning Vengeance",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Thinning_Vengeance",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 679,
+    "name": "Tower of Blueish Monolith",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Blueish_Monolith",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 702,
+    "name": "Tower of Impending Doom",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Impending_Doom",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 703,
+    "name": "Citadel of The Final Destination",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Citadel_of_The_Final_Destination",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 786,
+    "name": "Tower of Sudden Death",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Sudden_Death",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 816,
+    "name": "One Over a Million",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/One_Over_a_Million",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 823,
+    "name": "Tower of No More Teleporters",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_No_More_Teleporters",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 857,
+    "name": "Tower of Extreme Demon Escalation",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Extreme_Demon_Escalation",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 954,
+    "name": "Treacherous Extremist Ascension Neat",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Treacherous_Extremist_Ascension_Neat",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 993,
+    "name": "Tower of Leap Impairment",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Leap_Impairment",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 1017,
+    "name": "Not Even In Ruins",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Not_Even_In_Ruins",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 1019,
+    "name": "Tower of Glu Glu Glu",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Glu_Glu_Glu",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 1093,
+    "name": "Tower of Elegant Purism",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Elegant_Purism",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 1165,
+    "name": "Tower of Cascading Uncertainty",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Cascading_Uncertainty",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 1183,
+    "name": "Certainly A Tower",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Certainly_A_Tower",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 1193,
+    "name": "Tower of Paradise",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Paradise",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 1198,
+    "name": "Tower of Luminous Reflections",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Luminous_Reflections",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 1246,
+    "name": "Tower of Nefarious Confrontation",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Nefarious_Confrontation",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 1255,
+    "name": "Tower of Yonder Wisterias",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Yonder_Wisterias",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 1281,
+    "name": "Tower of Hollow Obstacles",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Hollow_Obstacles",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 1478,
+    "name": "Tower of Lethal Countdown",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Lethal_Countdown",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 1508,
+    "name": "Tower of Head Quarters",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Head_Quarters",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 1654,
+    "name": "Tower of Inner Repose",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Inner_Repose",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 1735,
+    "name": "Tower of The Curve's Desire",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_The_Curve's_Desire",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 1884,
+    "name": "Tower of Final Resolve",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Final_Resolve",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 1917,
+    "name": "Tower of Sleek Keels",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Sleek_Keels",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 2036,
+    "name": "Slate Tower",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Slate_Tower",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 2037,
+    "name": "Tower and Peanuts Tower and Prunes",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_and_Peanuts_Tower_and_Prunes",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 2190,
+    "name": "Tower of Devilish Judgements",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Devilish_Judgements",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 2225,
+    "name": "Steeple of Xenocritic Parallel",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Steeple_of_Xenocritic_Parallel",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 2248,
+    "name": "Tower of Fee Fi Fo Fum",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Fee_Fi_Fo_Fum",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 2458,
+    "name": "Step of Aeterno Dolor",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Step_of_Aeterno_Dolor",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 2628,
+    "name": "Tower of Symmetric Micro Processing",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Symmetric_Micro_Processing",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 2947,
+    "name": "Tower of Hardness Increasement",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Hardness_Increasement",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 2988,
+    "name": "Tower of Deoxyribo Nucleic Acid",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Tower_of_Deoxyribo_Nucleic_Acid",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 3054,
+    "name": "Lag Switch Steeple",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Lag_Switch_Steeple",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "CSCD",
+    "sourceId": 3167,
+    "name": "Steeple of Fog and Rain",
+    "sourceUrl": "https://cscdroblox.fandom.com/wiki/Steeple_of_Fog_and_Rain",
+    "wikiName": "CSCD Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 1,
+    "name": "Tower of Double Trouble",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Double_Trouble",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 2,
+    "name": "Tower of Difficulty Chart",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Difficulty_Chart",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 4,
+    "name": "Tower of High Adrenaline",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_High_Adrenaline",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 5,
+    "name": "Tower of Extreme Hell",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Extreme_Hell",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 6,
+    "name": "Tower of Bent Trauma",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Bent_Trauma",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 7,
+    "name": "Tower of Unsettling Heights",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Unsettling_Heights",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 8,
+    "name": "Tower of Thinning Layers",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Thinning_Layers",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 9,
+    "name": "Tower of Inevitable Failure",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Inevitable_Failure",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 10,
+    "name": "Tower of Curved Ascent",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Curved_Ascent",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 11,
+    "name": "Tower of Mind Breaking",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Mind_Breaking",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 12,
+    "name": "Tower of Icy Blizzards",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Icy_Blizzards",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 13,
+    "name": "Tower of Hollow Reformations",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Hollow_Reformations",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 14,
+    "name": "Tower of Polychromatic Zero",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Polychromatic_Zero",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 15,
+    "name": "Tower of Rough Endoplasmic Reticulum",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Rough_Endoplasmic_Reticulum",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 16,
+    "name": "Tower of Confusion",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Confusion",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 17,
+    "name": "Tower of Frightening and Confusing Trials",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Frightening_and_Confusing_Trials",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 18,
+    "name": "Tower of Astral Eclipse",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Astral_Eclipse",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 19,
+    "name": "Tower of Panelling Barricades",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Panelling_Barricades",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 20,
+    "name": "Tower of Bloodthirsty Kenos",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Bloodthirsty_Kenos",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 21,
+    "name": "Tower of Wicked Fortress",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Wicked_Fortress",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 22,
+    "name": "Tower of Strategic Mechanics",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Strategic_Mechanics",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 23,
+    "name": "Tower of Hopeless Hell",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Hopeless_Hell",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 24,
+    "name": "Tower of Terrifying Beauty",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Terrifying_Beauty",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 25,
+    "name": "Tower of Suffering Outside",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Suffering_Outside",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 26,
+    "name": "Tower of Astronomically Aimless Annoyances",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Astronomically_Aimless_Annoyances",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 27,
+    "name": "Tower of The Dripping Amalgam",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_The_Dripping_Amalgam",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 28,
+    "name": "Tower of Externalizing Insanity",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Externalizing_Insanity",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 29,
+    "name": "Tower of Fractured Memories",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Fractured_Memories",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 30,
+    "name": "Tower of Impossible Movement",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Impossible_Movement",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 31,
+    "name": "Tower of Frightening Nightmares",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Frightening_Nightmares",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 32,
+    "name": "Tower of Micro Management",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Micro_Management",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 33,
+    "name": "Tower of Alien Radiance",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Alien_Radiance",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 34,
+    "name": "Tower of Nervous Sweating",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Nervous_Sweating",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 35,
+    "name": "Tower of Uncanny Agony",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Uncanny_Agony",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 36,
+    "name": "Tower of Wildly Wacky Wonders",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Wildly_Wacky_Wonders",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 37,
+    "name": "Tower of Inception",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Inception",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 38,
+    "name": "Tower of Augmented Misery",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Augmented_Misery",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 39,
+    "name": "Tower of Generation Failure",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Generation_Failure",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 40,
+    "name": "Tower of Empty Meaningless Patterns",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Empty_Meaningless_Patterns",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 41,
+    "name": "Tower of Descent Into Exile",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Descent_Into_Exile",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 42,
+    "name": "Tower of Champion's Road",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Champion's_Road",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 43,
+    "name": "Tower of Elongated Runs",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Elongated_Runs",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 44,
+    "name": "Tower of Cruel Punishment",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Cruel_Punishment",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 45,
+    "name": "Tower of Xerically Infuriating Calamity",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Xerically_Infuriating_Calamity",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 46,
+    "name": "Tower of Overthinking Life Choices",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Overthinking_Life_Choices",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 47,
+    "name": "Tower of Vindictive Maneuvers",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Vindictive_Maneuvers",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 48,
+    "name": "Tower of Shunning Excursion",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Shunning_Excursion",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 49,
+    "name": "Tower of Vacant Hindrances",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Vacant_Hindrances",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 50,
+    "name": "Tower of Water Melon",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Water_Melon",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 51,
+    "name": "Tower of Eternal Void",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Eternal_Void",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 52,
+    "name": "Tower of The Roof's Pique",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_The_Roof's_Pique",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 53,
+    "name": "Tower of Blind Fate",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Blind_Fate",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 54,
+    "name": "Citadel of Infinite Void",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Citadel_of_Infinite_Void",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 55,
+    "name": "Tower of Spiralling Fates",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Spiralling_Fates",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 57,
+    "name": "Tower of Quaint Activations",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Quaint_Activations",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 58,
+    "name": "Tower of Boreal Disarray",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Boreal_Disarray",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 59,
+    "name": "Tower of Slipping Through Reality",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Slipping_Through_Reality",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 60,
+    "name": "Baldi Tower",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Baldi_Tower",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 61,
+    "name": "Tower of Unending Bamboozles",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Unending_Bamboozles",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 62,
+    "name": "Steeple of Gears Locked Up Because It's Cold",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Steeple_of_Gears_Locked_Up_Because_It's_Cold",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 63,
+    "name": "Tower 1",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_1",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 64,
+    "name": "Tower of DA BABY",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Da_Baby",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 123,
+    "name": "Tower of Tee Hee Time",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Tee_Hee_Time",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 268,
+    "name": "Tower of Dynamic Pulse",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Dynamic_Pulse",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 400,
+    "name": "Tower of Blast Power",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Blast_Power",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 511,
+    "name": "Tower of Hella Gimmicks",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Hella_Gimmicks",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 522,
+    "name": "Tower of Rain on My World",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Rain_on_My_World",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 557,
+    "name": "Tower of Journey's End",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Journey's_End",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 586,
+    "name": "Tower of Complexity and Volatility",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Complexity_and_Volatility",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 605,
+    "name": "Tower of Raging Tempest",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Raging_Tempest",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 653,
+    "name": "Tower of g Möller",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_g_M%C3%B6ller",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 654,
+    "name": "Steeple of Tombs & Torture",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Steeple_of_Tombs_%26_Torture",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 656,
+    "name": "Tower of Really Very Artificial Inspiration",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Really_Very_Artificial_Inspiration",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 730,
+    "name": "Tower of You're A Star",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_You're_A_Star",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 748,
+    "name": "Tower of Terrain Climbing Adventures",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Terrain_Climbing_Adventures",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 767,
+    "name": "Tower of BIG IGB GIB FAIL AILF ILFA LFAI",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_BIG_IGB_GIB_FAIL_AILF_ILFA_LFAI",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 787,
+    "name": "Mini Obelisk of Mini Obelisk",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Mini_Obelisk_of_Mini_Obelisk",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 818,
+    "name": "Tower of Speeding Right Through",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Speeding_Right_Through",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 917,
+    "name": "Tower of Vivid Sections",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Vivid_Sections",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 947,
+    "name": "Tower of muumitalo",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_muumitalo",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 1168,
+    "name": "Tower of small pillars",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_small_pillars",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 1383,
+    "name": "Tower of Infinity Gauntlet",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Infinity_Gauntlet",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 1458,
+    "name": "Tower of Distorted Nightmares",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Distorted_Nightmares",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 1734,
+    "name": "Tower of pro pillars",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_pro_pillars",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 1742,
+    "name": "Tower of Perlin Dreams of Greatness",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Perlin_Dreams_of_Greatness",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 1743,
+    "name": "Huvin ja Hauskanpidon Torni",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Huvin_ja_Hauskanpidon_Torni",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 1760,
+    "name": "Maybe I Know U",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Maybe_I_Know_U",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 1806,
+    "name": "Tower of Hyper Fantasy Overdrive",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Hyper_Fantasy_Overdrive",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 1906,
+    "name": "Tower of Splice Construct",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Tower_of_Splice_Construct",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "EToH",
+    "sourceId": 2744,
+    "name": "Citadel of Overcoming The World's Imperfections",
+    "sourceUrl": "https://jtoh.fandom.com/wiki/Citadel_of_Overcoming_The_World's_Imperfections",
+    "wikiName": "EToH Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 9,
+    "name": "Tower of Inevitable Failure",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Inevitable_Failure",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 18,
+    "name": "Tower of Astral Eclipse",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Astral_Eclipse",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 39,
+    "name": "Tower of Generation Failure",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Generation_Failure",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 42,
+    "name": "Tower of Champion's Road",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Champion's_Road",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 43,
+    "name": "Tower of Elongated Runs",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Elongated_Runs",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 45,
+    "name": "Tower of Xerically Infuriating Calamity",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Xerically_Infuriating_Calamity",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 46,
+    "name": "Tower of Overthinking Life Choices",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Overthinking_Life_Choices",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 47,
+    "name": "Tower of Vindictive Maneuvers",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Vindictive_Maneuvers",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 48,
+    "name": "Tower of Shunning Excursion",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Shunning_Excursion",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 49,
+    "name": "Tower of Vacant Hindrances",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Vacant_Hindrances",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 50,
+    "name": "Tower of Water Melon",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Water_Melon",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 51,
+    "name": "Tower of Eternal Void",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Eternal_Void",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 52,
+    "name": "Tower of The Roof's Pique",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_The_Roof's_Pique",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 53,
+    "name": "Tower of Blind Fate",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Blind_Fate",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 54,
+    "name": "Citadel of Infinite Void",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Citadel_of_Infinite_Void",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 55,
+    "name": "Tower of Spiralling Fates",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Spiralling_Fates",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 75,
+    "name": "Tower of Underlying Grief",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Underlying_Grief",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 77,
+    "name": "Tower of Uttermost Antagonism",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Uttermost_Antagonism",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 92,
+    "name": "Tower of Ruthless Royal Architecture",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Ruthless_Royal_Architecture",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 93,
+    "name": "Tower of Thin Mints",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Thin_Mints",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 98,
+    "name": "Tower of Jocundigluey",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Jocundigluey",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 99,
+    "name": "Tower of Jabberwock Jagger",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Jabberwock_Jagger",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 100,
+    "name": "Tower of Thje Wall",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Thje_Wall",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 101,
+    "name": "Tower of Futile Perusal",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Futile_Perusal",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 102,
+    "name": "Tower of Lucas Penteado",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Lucas_Penteado",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 103,
+    "name": "Citadel of The Eternal Calamity",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Citadel_of_The_Eternal_Calamity",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 119,
+    "name": "Tower of Cruel Punishments",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Cruel_Punishments",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 135,
+    "name": "Tower of Extravagant Borders",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Extravagant_Borders",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 140,
+    "name": "Tower of Rove Culmination",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Rove_Culmination",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 145,
+    "name": "Citadel of Varying Difficulties",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Citadel_of_Varying_Difficulties",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 146,
+    "name": "Tower of Skill and Patience",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Skill_and_Patience",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 169,
+    "name": "Tower of Converged Agitation",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Converged_Agitation",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 171,
+    "name": "Tower of Pure Torment",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Pure_Torment",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 172,
+    "name": "Tower of Ease to Abyss",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Ease_to_Abyss",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 174,
+    "name": "Tower of Hellish Nightmares",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Hellish_Nightmares",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 175,
+    "name": "Tower of Unrelenting Precipice",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Unrelenting_Precipice",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 176,
+    "name": "Tower of Quadrilaterals",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Quadrilaterals",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 177,
+    "name": "Tower of Otherworldly Expertise",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Otherworldly_Expertise",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 178,
+    "name": "Tower of Tortuous Oblivion",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Tortuous_Oblivion",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 179,
+    "name": "Tower of Centchade",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Centchade",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 180,
+    "name": "Tower of Heaven's Gate",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Heaven's_Gate",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 181,
+    "name": "Tower of Malefic Nuisances",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Malefic_Nuisances",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 182,
+    "name": "Steeple of Daze",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Steeple_of_Daze",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 183,
+    "name": "Tower of The Sky's The Limit",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_The_Sky's_The_Limit",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 184,
+    "name": "Tower of Flagrant Aggravation",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Flagrant_Aggravation",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 185,
+    "name": "Tower of Quite Devious",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Quite_Devious",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 187,
+    "name": "Tower of Fear of Heights",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Fear_of_Heights",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 241,
+    "name": "Steeple of Cheese Burger",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Steeple_of_Cheese_Burger",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 242,
+    "name": "Steeple of Nilly Bob",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Steeple_of_Nilly_Bob",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 243,
+    "name": "Tower of Spiritual Rise",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Spiritual_Rise",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 251,
+    "name": "Tower of Everlasting Darkness",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Everlasting_Darkness",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 255,
+    "name": "Tower of Melodramatic Esoteric Nebulosity",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Melodramatic_Esoteric_Nebulosity",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 256,
+    "name": "Tower of Quantum Quadrivium",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Quantum_Quadrivium",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 261,
+    "name": "Tower of Hitbox and Health Abuse",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Hitbox_and_Health_Abuse",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 266,
+    "name": "Tower of Colossal Crossroad Climbing",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Colossal_Crossroad_Climbing",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 270,
+    "name": "Tower of Roughly Rotated Ruin",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Roughly_Rotated_Ruin",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 282,
+    "name": "Tower of Cruel Underestimated Parkour",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Cruel_Underestimated_Parkour",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 285,
+    "name": "Tower of Atrocious Truss Catastrophe",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Atrocious_Truss_Catastrophe",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 286,
+    "name": "Tower of Perplexed Ascent",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Perplexed_Ascent",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 294,
+    "name": "Tower of Terse Persecution",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Terse_Persecution",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 298,
+    "name": "Doomsday Tower",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Doomsday_Tower",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 299,
+    "name": "Tower of The Bussin",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_The_Bussin",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 301,
+    "name": "Tower of Devious Purism",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Devious_Purism",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 305,
+    "name": "Tower of Vague Luminescence",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Vague_Luminescence",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 306,
+    "name": "Tower of Thje Floor",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Thje_Floor",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 307,
+    "name": "Tower of Prismal Radiance",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Prismal_Radiance",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 309,
+    "name": "Tower of Dissociative Force",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Dissociative_Force",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 356,
+    "name": "Unnerfed Tower of Thinning Layers",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Unnerfed_Tower_of_Thinning_Layers",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 386,
+    "name": "Tower of Senseless Internal Pain",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Senseless_Internal_Pain",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 403,
+    "name": "Tower of Chromatic Density",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Chromatic_Density",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 407,
+    "name": "Tower of Fervent Imperfection",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Fervent_Imperfection",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 426,
+    "name": "Citadel of Colorless Despair",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Citadel_of_Colorless_Despair",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 428,
+    "name": "Tower of Monty Mole Mayhem",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Monty_Mole_Mayhem",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 432,
+    "name": "Tower of Reproachful Eyewall",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Reproachful_Eyewall",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 442,
+    "name": "Steeple of Pole Pole Pole",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Steeple_of_Pole_Pole_Pole",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 444,
+    "name": "Tower of Meaningfulness",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Meaningfulness",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 499,
+    "name": "Tower of Substantial Quietus",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Substantial_Quietus",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 500,
+    "name": "Tower of Lavender Lustre",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Lavender_Lustre",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 505,
+    "name": "Tower of Qwerty Uiop",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Qwerty_Uiop",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 513,
+    "name": "Steeple of Irrelevant Movement",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Steeple_of_Irrelevant_Movement",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 515,
+    "name": "Sans Steeple",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Sans_Steeple",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 519,
+    "name": "Tower of Challenging Obstacle Anarchy",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Challenging_Obstacle_Anarchy",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 591,
+    "name": "Great Citadel of Great Difficulty Chart",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Great_Citadel_of_Great_Difficulty_Chart",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 604,
+    "name": "Tower of The Homefinder",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_The_Homefinder",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 640,
+    "name": "Tower Tower Tower Tower",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_Tower_Tower_Tower",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 655,
+    "name": "Citadel of Walkies",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Citadel_of_Walkies",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 669,
+    "name": "Tower of Thinning Vengeance",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Thinning_Vengeance",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 686,
+    "name": "Tower of Satan's Wrath",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Satan's_Wrath",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 687,
+    "name": "Tower of Forever Resetting",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Forever_Resetting",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 688,
+    "name": "Tower of Franchun's Lullaby",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Franchun's_Lullaby",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 689,
+    "name": "Tower of Accepting Defeat",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Accepting_Defeat",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 690,
+    "name": "Tower of True Confusion",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_True_Confusion",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 691,
+    "name": "Tower of Quadruple The Pain",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Quadruple_The_Pain",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 692,
+    "name": "Steeple of Exponential Difficulty",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Steeple_of_Exponential_Difficulty",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 693,
+    "name": "Tower of Room Destruction",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Room_Destruction",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 694,
+    "name": "Tower of Unraveled Code",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Unraveled_Code",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 695,
+    "name": "Tower of Opposition",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Opposition",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 696,
+    "name": "Tower of Flipping Everything",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Flipping_Everything",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 697,
+    "name": "Tower of Expected Outcomes",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Expected_Outcomes",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 698,
+    "name": "Citadel of Latest Difficulty Chart",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Citadel_of_Latest_Difficulty_Chart",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 699,
+    "name": "Kaizo Steeple",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Kaizo_Steeple",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 700,
+    "name": "Tower of Brief Enmity",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Brief_Enmity",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 701,
+    "name": "Tower of Disturbing Dread",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Disturbing_Dread",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 702,
+    "name": "Tower of Impending Doom",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Impending_Doom",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 704,
+    "name": "Tower of Ruthless Retribution",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Ruthless_Retribution",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 707,
+    "name": "Tower of Corruption's Embrace",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Corruption's_Embrace",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 786,
+    "name": "Tower of Sudden Death",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Sudden_Death",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 792,
+    "name": "Tower of My Inner Hatred",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_My_Inner_Hatred",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 841,
+    "name": "Tower of Linear Jank",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Linear_Jank",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 842,
+    "name": "Tower of Monochromatic Haze",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Monochromatic_Haze",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 862,
+    "name": "Tower of Fragile Balance",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Fragile_Balance",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 863,
+    "name": "Tower of Who Moved My Camera",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Who_Moved_My_Camera",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 866,
+    "name": "Big Outside Annihilation Tower",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Big_Outside_Annihilation_Tower",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 867,
+    "name": "Was A Tower",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Was_A_Tower",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 869,
+    "name": "Tower of S Pi Ra Ls",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_S_Pi_Ra_Ls",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 874,
+    "name": "Tower of Melancholic Misery",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Melancholic_Misery",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 893,
+    "name": "Tower of Selling Your Soul",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Selling_Your_Soul",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 902,
+    "name": "Tower of Outright Voyage",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Outright_Voyage",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 916,
+    "name": "Tower of Seeking Unused Techniques",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Seeking_Unused_Techniques",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 926,
+    "name": "Tower of Eles Tar Jus",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Eles_Tar_Jus",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 934,
+    "name": "Tower of Wigglecore",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Wigglecore",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 935,
+    "name": "Tower of Cataclysmic Layers",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Cataclysmic_Layers",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 978,
+    "name": "Steeple of Extremity",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Steeple_of_Extremity",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 980,
+    "name": "Tower of Increasing Heart Rates",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Increasing_Heart_Rates",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 997,
+    "name": "Tower of Raw, Unfiltered Skill",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Raw%2C_Unfiltered_Skill",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1009,
+    "name": "Tower of Diabolical Corner Multitude",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Diabolical_Corner_Multitude",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1018,
+    "name": "Barely Even A Tower",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Barely_Even_A_Tower",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1053,
+    "name": "Steeple of Polynomial-C",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Steeple_of_Polynomial-C",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1058,
+    "name": "Tower of Tranquil Resonance",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Tranquil_Resonance",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1064,
+    "name": "Steeple of Gilly Basilly",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Steeple_of_Gilly_Basilly",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1123,
+    "name": "Tower of Umrah Market",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Umrah_Market",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1124,
+    "name": "Tower of Prismatic Haze",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Prismatic_Haze",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1140,
+    "name": "Tower of Keepin' It Together",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Keepin'_It_Together",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1151,
+    "name": "Tower of One Line",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_One_Line",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1193,
+    "name": "Tower of Paradise",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Paradise",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1198,
+    "name": "Tower of Luminous Reflections",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Luminous_Reflections",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1203,
+    "name": "Tower of Undying Light",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Undying_Light",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1222,
+    "name": "Tower of Brain Damage",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Brain_Damage",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1223,
+    "name": "Tower of Truly Detrimental Dexterity",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Truly_Detrimental_Dexterity",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1242,
+    "name": "Tower of Missing Benefits",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Missing_Benefits",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1283,
+    "name": "Tower of Purified Illusions",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Purified_Illusions",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1292,
+    "name": "Steeple of Esoteric Arcane",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Steeple_of_Esoteric_Arcane",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1293,
+    "name": "Tower of Isoprophl-X",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Isoprophl-X",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1364,
+    "name": "Tower of Ring Rang Rung Rong",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Ring_Rang_Rung_Rong",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1376,
+    "name": "Tower Exists, Tower Obsolete",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_Exists%2C_Tower_Obsolete",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1385,
+    "name": "Tower of Dreamstate",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Dreamstate",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1391,
+    "name": "Lonely Tower",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Lonely_Tower",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1416,
+    "name": "Unnerfed Thanos Tower",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Unnerfed_Thanos_Tower",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1458,
+    "name": "Tower of Distorted Nightmares",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Distorted_Nightmares",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1485,
+    "name": "Tower of Quadratic Infinity",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Quadratic_Infinity",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1595,
+    "name": "Tower of Organamix Twistalivious",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Organamix_Twistalivious",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1638,
+    "name": "Tower of Trust The Process",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Trust_The_Process",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1650,
+    "name": "Steeple of Quill Canyon",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Steeple_of_Quill_Canyon",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1654,
+    "name": "Tower of Inner Repose",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Inner_Repose",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1655,
+    "name": "Tower of Hazardous Catastrophe",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Hazardous_Catastrophe",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1661,
+    "name": "Tower of Vivid Distress",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Vivid_Distress",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1675,
+    "name": "Tower of Zen Surplus",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Zen_Surplus",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1676,
+    "name": "Tower of Twenty Two",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Twenty_Two",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1684,
+    "name": "Tower of Infernal Turpitude",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Infernal_Turpitude",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1686,
+    "name": "Citadel of Cold Blooded Fatality",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Citadel_of_Cold_Blooded_Fatality",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1731,
+    "name": "Tower of Painful Memories",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Painful_Memories",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1736,
+    "name": "Tower of Stardust Conflagration",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Stardust_Conflagration",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1746,
+    "name": "Tower of O'er The Skies",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_O'er_The_Skies",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1805,
+    "name": "Tower of Chromatic Inclination",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Chromatic_Inclination",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1886,
+    "name": "Tower of Quiescent Spiralism",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Quiescent_Spiralism",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1953,
+    "name": "Tower of Blissful Arcadia",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Blissful_Arcadia",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 1954,
+    "name": "Tower of Adversity Tabulation",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Adversity_Tabulation",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 2083,
+    "name": "Tower of Withered Consensus",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Withered_Consensus",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 2089,
+    "name": "Obelisk of Unrealistic Sightings",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Obelisk_of_Unrealistic_Sightings",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 2171,
+    "name": "Tower of Inside nor Outside Repeat",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Inside_nor_Outside_Repeat",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 2183,
+    "name": "Tower of It Never Ends",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_It_Never_Ends",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 2248,
+    "name": "Tower of Fee Fi Fo Fum",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Fee_Fi_Fo_Fum",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 2316,
+    "name": "Tower of Retracing Footsteps",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Retracing_Footsteps",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 2333,
+    "name": "Tower of Fragmented Wallscape",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Fragmented_Wallscape",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 2342,
+    "name": "Steeple of Rainy Day",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Steeple_of_Rainy_Day",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 2449,
+    "name": "Tower of The Flowering Cyclone",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_The_Flowering_Cyclone",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 2476,
+    "name": "Tower of Familiar Deaths",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Familiar_Deaths",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 2478,
+    "name": "Tower of Celestial Bloom",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Celestial_Bloom",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 2809,
+    "name": "Tower of Muscle Mania Unchained",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Muscle_Mania_Unchained",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 2880,
+    "name": "Tower of The Concluding Run",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_The_Concluding_Run",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 2963,
+    "name": "Tower of Unnerving Torment",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Unnerving_Torment",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 3000,
+    "name": "Tower of The Quest For Perfection",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_The_Quest_For_Perfection",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 3176,
+    "name": "Tower of Excessive Minimalism",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Excessive_Minimalism",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 3178,
+    "name": "Trap Steeple",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Trap_Steeple",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 3179,
+    "name": "Citadel of Arrogance",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Citadel_of_Arrogance",
+    "wikiName": "TEA Wiki"
+  },
+  {
+    "gameCode": "TEA",
+    "sourceId": 3290,
+    "name": "Tower of Righteous Indignation",
+    "sourceUrl": "https://pom2.fandom.com/wiki/Tower_of_Righteous_Indignation",
+    "wikiName": "TEA Wiki"
+  }
+]

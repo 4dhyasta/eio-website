@@ -48,23 +48,36 @@ export async function signInAction(_previous: AuthState, formData: FormData): Pr
   if (!validateUsername(username) || !password) return { error: "Username atau password salah." };
 
   const admin = await getSupabaseAdmin();
-  const { data: profile } = await admin
+  const { data: profile, error: profileError } = await admin
     .from("profiles")
     .select("id")
     .eq("username", username.toLowerCase())
     .maybeSingle();
 
-  if (!profile) return { error: "Username atau password salah." };
+  if (profileError) {
+    console.error("Login failed: profile lookup error.", { code: profileError.code });
+    return { error: "Username atau password salah." };
+  }
+  if (!profile) {
+    console.error("Login failed: profile lookup returned no profile.");
+    return { error: "Username atau password salah." };
+  }
 
   const { data: authUser, error: userError } = await admin.auth.admin.getUserById(profile.id);
-  if (userError || !authUser.user.email) return { error: "Username atau password salah." };
+  if (userError || !authUser.user.email) {
+    console.error("Login failed: Auth user lookup failed.", { code: userError?.code });
+    return { error: "Username atau password salah." };
+  }
 
   const supabase = await getSupabaseServer();
   const { error } = await supabase.auth.signInWithPassword({
     email: authUser.user.email,
     password,
   });
-  if (error) return { error: "Username atau password salah." };
+  if (error) {
+    console.error("Login failed: password sign-in rejected.", { code: error.code, status: error.status });
+    return { error: "Username atau password salah." };
+  }
 
   redirect("/profile");
 }

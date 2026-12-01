@@ -1,5 +1,7 @@
 # eio-website
 
+Elite Indonesian Obbyist (ada lawan kah :cool:)
+
 ## Run locally
 
 1. Install Node.js 20.9 or newer.

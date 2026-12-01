@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Activity, ArrowUpRight, Crown, LayoutDashboard, LogIn, Mountain, ShieldCheck, Users, UserRound } from "lucide-react";
+import { ArrowUpRight, Crown, LayoutDashboard, LogIn, Mountain, ShieldCheck, Users, UserRound } from "lucide-react";
 import type { ReactNode } from "react";
 
 const links = [
@@ -19,7 +20,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className="app-frame">
       <aside className="sidebar">
         <Link className="brand" href="/">
-          <span className="brand-mark"><Activity size={20} strokeWidth={2.5} /></span>
+          <span className="brand-mark"><Image src="/eio-logo.png" alt="" width={37} height={37} priority /></span>
           <span className="brand-name">eio-website</span>
         </Link>
 
@@ -39,7 +40,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
         <div className="sidebar-bottom">
           <div className="community-card">
-            <div className="community-card-icon"><Activity size={16} /></div>
+            <div className="community-card-icon"><Image src="/eio-logo.png" alt="" width={22} height={22} /></div>
             <strong>eio-website</strong>
             <Link href="/signup">Sign up <ArrowUpRight size={14} /></Link>
           </div>
@@ -49,7 +50,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <main className="main-area">
         <header className="topbar">
-          <div className="mobile-brand"><span className="brand-mark"><Activity size={18} /></span> eio-website</div>
+          <div className="mobile-brand"><span className="brand-mark"><Image src="/eio-logo.png" alt="" width={29} height={29} /></span> eio-website</div>
           <div className="breadcrumb"><span>COMMUNITY</span><span className="breadcrumb-slash">/</span><strong>{pageTitle(pathname)}</strong></div>
           <div className="topbar-actions">
             <span className="online-indicator"><i /> Community tracker</span>

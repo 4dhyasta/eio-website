@@ -51,15 +51,14 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 .brand { display: flex; align-items: center; gap: 11px; padding: 0 9px; }
 .brand-mark, .auth-logo {
-  display: grid;
-  place-items: center;
-  color: var(--pitch);
-  background: var(--blue);
+  display: block;
   border-radius: 9px;
   width: 37px;
   height: 37px;
+  overflow: hidden;
   box-shadow: 0 0 22px #9fd4f21a;
 }
+.brand-mark img, .auth-logo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .brand-name { font-size: 16px; font-weight: 750; letter-spacing: -.5px; line-height: 1.05; }
 .brand-name > span, .mobile-brand > span:last-child { color: var(--blue); }
 .brand-name small { display: block; color: var(--dim); font-size: 8px; letter-spacing: 1.65px; font-weight: 700; margin-top: 5px; }
@@ -85,7 +84,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .nav-indicator { width: 3px; height: 17px; border-radius: 4px; background: var(--blue); position: absolute; right: -1px; }
 .sidebar-bottom { margin-top: auto; }
 .community-card { border: 1px solid #252b30; border-radius: 9px; padding: 15px 13px 13px; background: linear-gradient(145deg, #12171a, #101214); }
-.community-card-icon { color: var(--blue); margin-bottom: 11px; }
+.community-card-icon { width: 22px; height: 22px; margin-bottom: 11px; border-radius: 4px; overflow: hidden; }
+.community-card-icon img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .community-card strong { display: block; font-size: 12px; }
 .community-card p { margin: 5px 0 13px; color: var(--muted); line-height: 1.55; font-size: 10px; }
 .community-card a, .text-link { color: var(--blue); font-size: 10px; font-weight: 650; display: inline-flex; align-items: center; gap: 5px; }

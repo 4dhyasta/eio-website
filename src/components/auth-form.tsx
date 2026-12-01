@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useActionState } from "react";
-import { Activity, ArrowLeft, ArrowRight, KeyRound, UserRound } from "lucide-react";
+import { ArrowLeft, ArrowRight, KeyRound, UserRound } from "lucide-react";
 import { signInAction, signUpAction, type AuthState } from "@/lib/actions/auth";
 
 const initialState: AuthState = {};
@@ -16,8 +17,8 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
     <div className="auth-page">
       <Link href="/" className="auth-back"><ArrowLeft size={15} /> Kembali ke dashboard</Link>
       <div className="auth-card">
-        <div className="auth-logo"><Activity size={21} /></div>
-        <div className="eyebrow"><span /> ETERNALHUB MEMBERS</div>
+        <div className="auth-logo"><Image src="/eio-logo.png" alt="" width={40} height={40} priority /></div>
+        <div className="eyebrow"><span /> EIO-WEBSITE MEMBERS</div>
         <h1>{isSignup ? "Mulai perjalananmu." : "Selamat datang lagi."}</h1>
         <p className="auth-subtitle">{isSignup ? "Buat akun untuk mencatat progress dan jadi bagian dari komunitas." : "Masuk untuk melihat profil dan progress obby-mu."}</p>
         <form action={formAction} className="form-stack">

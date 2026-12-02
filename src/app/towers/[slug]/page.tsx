@@ -33,9 +33,9 @@ export default async function TowerProfilePage({ params }: { params: Promise<{ s
         </div>
       </section>
       <div className="profile-metrics">
-        <div className="content-card profile-metric"><span className="eyebrow"><span /> {t("completionCount", { count: tower.clears })}</span><strong>{String(tower.clears).padStart(2, "0")}</strong><small>{t("confirmedCompletions")}</small></div>
-        <div className="content-card profile-metric"><span className="eyebrow"><span /> {t("sclpRank")}</span><strong>#{tower.sourceRank ?? "—"}</strong><small>{tower.difficulty} · {tower.difficultyRank?.toFixed(2) ?? "—"}</small></div>
-        <div className="content-card profile-metric"><span className="eyebrow"><span /> {t("location")}</span><strong className="difficulty-metric">{tower.location || "—"}</strong><small>{tower.gameCode} · {tower.game}</small></div>
+        <div className="content-card profile-metric"><span className="eyebrow"><span /> {t("completionCount", { count: tower.clears })}</span><strong>{String(tower.clears).padStart(2, "0")}</strong></div>
+        <div className="content-card profile-metric"><span className="eyebrow"><span /> {t("sclpRank")}</span><strong>#{tower.sourceRank ?? "—"}</strong></div>
+        <div className="content-card profile-metric"><span className="eyebrow"><span /> {t("location")}</span><strong className="difficulty-metric">{tower.location || "—"}</strong></div>
       </div>
       <section className="content-card profile-completions">
         <div className="card-heading"><div><div className="eyebrow"><span /> {t("theClimbers")}</div><h2>{t("completionList")}</h2></div><span className="count-pill"><Users size={14} /> {t("playersCount", { count: victors.length })}</span></div>

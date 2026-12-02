@@ -325,9 +325,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .profile-bio { margin: 0; padding: 0 21px 16px 97px; color: #9aa3aa; font-size: 10px; }
 .profile-metrics { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin: 13px 0; }
 .profile-metric { padding: 14px 15px; min-height: 103px; }
-.profile-metric > strong { display: block; margin: 13px 0 4px; color: #d9e6ed; font-size: 22px; letter-spacing: -.4px; font-weight: 620; }
+.profile-metric > strong { display: block; margin: 13px 0 0; color: #d9e6ed; font-size: 22px; letter-spacing: -.4px; font-weight: 620; }
 .profile-metric > strong.difficulty-metric { font-size: 13px; }
-.profile-metric > small { color: #707b83; font-size: 9px; }
 .profile-completions { padding: 17px 17px 7px; }
 .victory-list { display: grid; }
 .victory-row { min-height: 55px; border-top: 1px solid #21262a; display: flex; align-items: center; gap: 10px; padding: 0 7px; transition: .15s ease; }
@@ -584,7 +583,6 @@ input[type="date"].text-input { color-scheme: dark; }
   .profile-metric .eyebrow { font-size: 6px; letter-spacing: .7px; }
   .profile-metric > strong { font-size: 18px; }
   .profile-metric > strong.difficulty-metric { font-size: 10px; }
-  .profile-metric > small { font-size: 7px; }
   .auth-page { padding-top: 7px; }
   .auth-card { padding: 23px 18px 18px; }
   .form-columns { grid-template-columns: 1fr; }

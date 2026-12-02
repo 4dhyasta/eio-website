@@ -36,9 +36,9 @@ export default async function PlayerProfilePage({ params }: { params: Promise<{ 
       </section>
 
       <section className="profile-metrics">
-        <div className="content-card profile-metric"><span className="eyebrow"><span /> {t("hardestCompletion")}</span><strong>{player.hardest}</strong><small>{t("selfReportedBy")}</small></div>
-        <div className="content-card profile-metric"><span className="eyebrow"><span /> {t("totalCompletions")}</span><strong>{String(player.total).padStart(2, "0")}</strong><small>{t("uniqueTowersCompleted")}</small></div>
-        <div className="content-card profile-metric"><span className="eyebrow"><span /> {t("communityRank")}</span><strong>#{String(players.findIndex((entry) => entry.id === player.id) + 1).padStart(2, "0")}</strong><small>{t("rankByHardest")}</small></div>
+        <div className="content-card profile-metric"><span className="eyebrow"><span /> {t("hardestCompletion")}</span><strong>{player.hardest}</strong></div>
+        <div className="content-card profile-metric"><span className="eyebrow"><span /> {t("totalCompletions")}</span><strong>{String(player.total).padStart(2, "0")}</strong></div>
+        <div className="content-card profile-metric"><span className="eyebrow"><span /> {t("communityRank")}</span><strong>#{String(players.findIndex((entry) => entry.id === player.id) + 1).padStart(2, "0")}</strong></div>
       </section>
 
       <section className="content-card profile-completions">

@@ -3,8 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Crown, LayoutDashboard, LogIn, Mountain, UserRound, Users, type LucideIcon } from "lucide-react";
-import type { ReactNode } from "react";
+import { ArrowUpRight, Crown, LayoutDashboard, LogIn, Menu, Mountain, UserRound, Users, X, type LucideIcon } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
 import { updateLanguageAction } from "@/lib/actions/profile";
 import { translate, type Language, type MessageKey } from "@/lib/messages";
 
@@ -32,10 +32,26 @@ export function AppShellClient({
 }) {
   const pathname = usePathname();
   const t = (key: MessageKey) => translate(language, key);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [mobileMenuOpen]);
 
   return (
     <div className="app-frame">
-      <aside className="sidebar">
+      <aside
+        className={`sidebar${mobileMenuOpen ? " mobile-open" : ""}`}
+        id="mobile-sidebar"
+        onClick={(event) => {
+          if (event.target instanceof Element && event.target.closest("a")) setMobileMenuOpen(false);
+        }}
+      >
         <Link className="brand" href="/">
           <span className="brand-mark"><Image src="/eio-logo.png" alt="" width={37} height={37} priority /></span>
           <span className="brand-name">eio-website</span>
@@ -83,9 +99,27 @@ export function AppShellClient({
           <div className="sidebar-status"><span className="status-dot" /> EIO <span>v0.1</span></div>
         </div>
       </aside>
+      {mobileMenuOpen && (
+        <button
+          type="button"
+          className="mobile-sidebar-backdrop"
+          aria-label={t("closeMenu")}
+          onClick={() => setMobileMenuOpen(false)}
+        />
+      )}
 
       <main className="main-area">
         <header className={`topbar${profile ? " signed-in" : ""}`}>
+          <button
+            type="button"
+            className="mobile-menu-toggle"
+            aria-label={t(mobileMenuOpen ? "closeMenu" : "openMenu")}
+            aria-controls="mobile-sidebar"
+            aria-expanded={mobileMenuOpen}
+            onClick={() => setMobileMenuOpen((open) => !open)}
+          >
+            {mobileMenuOpen ? <X size={19} /> : <Menu size={19} />}
+          </button>
           <div className="mobile-brand"><span className="brand-mark"><Image src="/eio-logo.png" alt="" width={29} height={29} /></span> eio-website</div>
           <div className="breadcrumb"><span>{t("community")}</span><span className="breadcrumb-slash">/</span><strong>{pageTitle(pathname, language)}</strong></div>
           <div className="topbar-actions">

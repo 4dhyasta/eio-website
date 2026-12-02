@@ -128,6 +128,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .top-account:hover { color: var(--blue); }
 .top-account-avatar { width: 28px; height: 28px; }
 .mobile-brand { display: none; }
+.mobile-menu-toggle { display: none; }
+.mobile-sidebar-backdrop { display: none; }
 .page-content { max-width: 1440px; margin: 0 auto; padding: 38px 42px 24px; }
 
 .section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
@@ -602,4 +604,54 @@ input[type="date"].text-input { color-scheme: dark; }
   .settings-actions > span { max-width: 45%; }
   .settings-actions .button { min-width: unset; font-size: 8px; padding: 9px 8px; }
   .large-admin-badge { font-size: 8px; }
+}
+
+@media (max-width: 580px) and (orientation: portrait) {
+  .mobile-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    margin-right: 9px;
+    border: 1px solid #30373d;
+    border-radius: 6px;
+    background: #101316;
+    color: var(--blue);
+    cursor: pointer;
+  }
+  .mobile-menu-toggle:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .sidebar {
+    display: flex;
+    width: min(82vw, 280px);
+    align-items: stretch;
+    padding: 27px 15px 19px;
+    z-index: 40;
+    visibility: hidden;
+    transform: translateX(-102%);
+    transition: transform .2s ease, visibility 0s linear .2s;
+  }
+  .sidebar.mobile-open {
+    visibility: visible;
+    transform: translateX(0);
+    transition: transform .2s ease, visibility 0s;
+  }
+  .sidebar .brand { padding: 0 9px; }
+  .sidebar .brand-name, .sidebar .nav-caption, .sidebar .community-card { display: block; }
+  .sidebar .nav-link > span:not(.nav-indicator) { display: inline; }
+  .sidebar .sidebar-status { display: flex; }
+  .sidebar .main-nav { width: 100%; margin-top: 0; }
+  .sidebar .nav-link { justify-content: flex-start; padding: 0 12px; }
+  .sidebar .nav-indicator { right: -1px; }
+  .mobile-sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #000a;
+  }
 }

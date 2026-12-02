@@ -248,6 +248,14 @@ const id = {
   profileImageUploadError: "Gambar gagal diunggah atau profil gagal diperbarui. Coba lagi.",
   profileImageSaved: "Foto profil dan banner berhasil diperbarui.",
   profileImageSavedCleanupWarning: "Gambar berhasil diperbarui, tetapi file lama belum terhapus.",
+  importRobloxApiError: "Roblox gagal memeriksa username (HTTP {status}). Coba lagi nanti.",
+  importRobloxResponseError: "Respons lookup username dari Roblox tidak dikenali. Hubungi admin website.",
+  importTowerStatsKeyError: "TowerStats menolak API key (HTTP {status}). Periksa TOWERSTATS_API_KEY di Vercel.",
+  importTowerStatsRateLimit: "TowerStats membatasi permintaan sementara (HTTP {status}). Tunggu lalu coba lagi.",
+  importTowerStatsServiceError: "TowerStats sedang bermasalah (HTTP {status}). Coba lagi nanti.",
+  importTowerStatsRequestError: "Permintaan TowerStats gagal (HTTP {status}). Hubungi admin website.",
+  importTowerStatsResponseError: "TowerStats merespons dengan format badge yang belum didukung. Hubungi admin website.",
+  importDatabaseError: "Website gagal membaca atau menyimpan data completion. Hubungi admin website.",
 } as const;
 
 const en: Record<keyof typeof id, string> = {
@@ -498,6 +506,14 @@ const en: Record<keyof typeof id, string> = {
   profileImageUploadError: "The image upload or profile update failed. Please try again.",
   profileImageSaved: "Profile picture and banner updated.",
   profileImageSavedCleanupWarning: "Images updated, but an older file could not be removed.",
+  importRobloxApiError: "Roblox could not look up the username (HTTP {status}). Try again later.",
+  importRobloxResponseError: "Roblox returned an unrecognized username response. Contact the site admin.",
+  importTowerStatsKeyError: "TowerStats rejected the API key (HTTP {status}). Check TOWERSTATS_API_KEY in Vercel.",
+  importTowerStatsRateLimit: "TowerStats is rate limiting requests (HTTP {status}). Wait and try again.",
+  importTowerStatsServiceError: "TowerStats is currently unavailable (HTTP {status}). Try again later.",
+  importTowerStatsRequestError: "The TowerStats request failed (HTTP {status}). Contact the site admin.",
+  importTowerStatsResponseError: "TowerStats returned an unsupported badge response format. Contact the site admin.",
+  importDatabaseError: "The website could not read or save completion data. Contact the site admin.",
 };
 
 const messages = { id, en };

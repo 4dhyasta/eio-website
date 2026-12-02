@@ -1,9 +1,11 @@
 <p align="center">
-  <img src="./public/eio-logo.png" alt="eio-website icon" width="88">
+  <img src="./public/eio-logo.png" alt="eio-website icon" width="144" height="144" style="border-radius: 28px; object-fit: cover;">
 </p>
 
 <p align="center">
-  <a href="https://discord.gg/VBuWVhnqj6">Join the EIO Discord</a>
+  <a href="https://discord.gg/VBuWVhnqj6">
+    <img src="https://dcbadge.limes.pink/api/server/VBuWVhnqj6" alt="Join the EIO Discord">
+  </a>
 </p>
 
 # eio-website

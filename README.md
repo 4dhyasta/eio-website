@@ -1,6 +1,6 @@
 # eio-website
 
-Elite Indonesian Obbyist (ada lawan kah :cool:)
+Elite Indonesian Obbyist (ada lawan kah 😎)
 
 ## Run locally
 

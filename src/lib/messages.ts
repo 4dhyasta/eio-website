@@ -581,6 +581,26 @@ const en: Record<keyof typeof id, string> = {
 const messages = { id, en };
 export type MessageKey = keyof typeof id;
 
+const preservedAcronyms = new Set(["EIO", "EIO-WEBSITE", "HTTP", "ID", "JPEG", "JPG", "PFP", "PNG", "SCLP", "URL"]);
+
+function titleCaseTwoWordMessage(message: string) {
+  const words = message.split(/\s+/);
+  if (words.length !== 2) return message;
+
+  return words.map((word) => {
+    const match = /^(.*?)([A-Za-z][A-Za-z'-]*)([^A-Za-z'-]*)$/.exec(word);
+    if (!match) return word;
+
+    const [, prefix, letters, suffix] = match;
+    const cased = preservedAcronyms.has(letters.toUpperCase())
+      ? letters.toUpperCase()
+      : letters === letters.toUpperCase()
+        ? `${letters[0]}${letters.slice(1).toLowerCase()}`
+        : `${letters[0].toUpperCase()}${letters.slice(1)}`;
+    return `${prefix}${cased}${suffix}`;
+  }).join(" ");
+}
+
 export function translate(language: Language, key: MessageKey, values?: Record<string, string | number>) {
   let message: string = messages[language][key];
   if (values) {
@@ -588,6 +608,6 @@ export function translate(language: Language, key: MessageKey, values?: Record<s
       message = message.split(`{${name}}`).join(String(value));
     }
   }
-  return message;
+  return titleCaseTwoWordMessage(message);
 }
 

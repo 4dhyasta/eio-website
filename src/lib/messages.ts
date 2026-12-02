@@ -271,6 +271,7 @@ const id = {
   importTowerStatsRequestError: "Permintaan TowerStats gagal (HTTP {status}). Hubungi admin website.",
   importTowerStatsNotFound: "TowerStats mengembalikan 404 untuk game {game}. Pastikan game ini didukung TowerStats.",
   importTowerStatsResponseError: "TowerStats merespons dengan format badge yang belum didukung. Hubungi admin website.",
+  importPartialGameSyncFailure: "Sebagian game tidak bisa disinkronkan; hasil game lain tetap diproses: {games}",
   importDatabaseError: "Website gagal membaca atau menyimpan data completion. Hubungi admin website.",
 } as const;
 
@@ -545,6 +546,7 @@ const en: Record<keyof typeof id, string> = {
   importTowerStatsRequestError: "The TowerStats request failed (HTTP {status}). Contact the site admin.",
   importTowerStatsNotFound: "TowerStats returned 404 for {game}. Check whether TowerStats supports this game.",
   importTowerStatsResponseError: "TowerStats returned an unsupported badge response format. Contact the site admin.",
+  importPartialGameSyncFailure: "Some games could not be synced; results from the others are still processed: {games}",
   importDatabaseError: "The website could not read or save completion data. Contact the site admin.",
 };
 

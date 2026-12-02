@@ -20,6 +20,7 @@ type ImportErrorKey =
   | "importTowerStatsRequestError"
   | "importTowerStatsNotFound"
   | "importTowerStatsResponseError"
+  | "importPartialGameSyncFailure"
   | "importDatabaseError";
 
 class ImportFailure extends Error {
@@ -152,12 +153,35 @@ export async function importCompletionsAction(_previous: CompletionImportState, 
     const robloxUserId = await getRobloxUserId(robloxUsername);
     if (robloxUserId === null) return { error: t("importUserNotFound") };
 
-    const gameBadges = await Promise.all(
+    const gameResults = await Promise.allSettled(
       GAMES.map(async (game) => ({
         gameCode: game.code,
         badges: await getGameBadges(robloxUserId, game.universeId, game.code, apiKey),
       })),
     );
+    const gameBadges: Array<{ gameCode: GameCode; badges: Badge[] }> = [];
+    const gameFailures: Array<{ gameCode: GameCode; failure: ImportFailure }> = [];
+    for (const [index, result] of gameResults.entries()) {
+      if (result.status === "fulfilled") {
+        gameBadges.push(result.value);
+      } else if (result.reason instanceof ImportFailure) {
+        gameFailures.push({ gameCode: GAMES[index].code, failure: result.reason });
+      } else {
+        throw result.reason;
+      }
+    }
+
+    const partialFailure = gameFailures.length > 0
+      ? t("importPartialGameSyncFailure", {
+        games: gameFailures
+          .map(({ gameCode, failure }) => `${gameCode}: ${t(failure.messageKey, failure.values)}`)
+          .join(" "),
+      })
+      : undefined;
+    if (gameBadges.length === 0) {
+      return { error: partialFailure ?? t("importError") };
+    }
+
     const supabase = await getSupabaseServer();
     const { data: towers, error: towerError } = await supabase
       .from("towers")
@@ -189,7 +213,11 @@ export async function importCompletionsAction(_previous: CompletionImportState, 
         else unmatched += 1;
       }
     }
-    if (matchedTowerIds.size === 0) return { error: t("importNoMatches") };
+    if (matchedTowerIds.size === 0) {
+      return {
+        error: [t("importNoMatches"), partialFailure].filter(Boolean).join(" "),
+      };
+    }
 
     const existing = await getExistingTowerIds(user.id);
     let alreadyRecorded = [...matchedTowerIds].filter((towerId) => existing.has(towerId)).length;
@@ -228,6 +256,7 @@ export async function importCompletionsAction(_previous: CompletionImportState, 
     revalidatePath("/admin");
     revalidatePath("/profile");
     return {
+      ...(partialFailure ? { error: partialFailure } : {}),
       notice: t("importSuccess", {
         added: newTowerIds.length,
         existing: alreadyRecorded,

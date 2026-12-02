@@ -65,6 +65,21 @@ function parseBadges(payload: unknown): Badge[] {
   });
 }
 
+function getProviderError(body: string) {
+  try {
+    const payload: unknown = JSON.parse(body);
+    if (isRecord(payload)) {
+      for (const key of ["error", "message", "detail"]) {
+        const value = payload[key];
+        if (typeof value === "string" && value.trim()) return value.trim().slice(0, 180);
+      }
+    }
+  } catch {
+    // The provider may return an HTML or plain-text error body.
+  }
+  return body.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 180);
+}
+
 async function getRobloxUserId(username: string): Promise<number | null> {
   const response = await fetch("https://users.roblox.com/v1/usernames/users", {
     method: "POST",
@@ -97,6 +112,7 @@ async function getGameBadges(userId: number, universeId: number, gameCode: GameC
     cache: "no-store",
     signal: AbortSignal.timeout(20000),
   });
+  const body = await response.text();
   if (response.status === 401 || response.status === 403) {
     throw new ImportFailure("importTowerStatsKeyError", { status: response.status }, `TowerStats rejected the API key (${response.status}).`);
   }
@@ -106,7 +122,7 @@ async function getGameBadges(userId: number, universeId: number, gameCode: GameC
   if (response.status === 404) {
     throw new ImportFailure(
       "importTowerStatsNotFound",
-      { game: gameCode },
+      { game: gameCode, reason: getProviderError(body) || "No error details returned" },
       `TowerStats returned 404 for ${gameCode}.`,
     );
   }
@@ -116,7 +132,13 @@ async function getGameBadges(userId: number, universeId: number, gameCode: GameC
   if (!response.ok) {
     throw new ImportFailure("importTowerStatsRequestError", { status: response.status }, `TowerStats request failed (${response.status}).`);
   }
-  return parseBadges(await response.json());
+  let payload: unknown;
+  try {
+    payload = JSON.parse(body);
+  } catch {
+    throw new ImportFailure("importTowerStatsResponseError", undefined, "TowerStats returned invalid JSON.");
+  }
+  return parseBadges(payload);
 }
 
 function normalizeBadgeName(name: string) {

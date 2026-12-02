@@ -1,9 +1,12 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireSignedInProfile } from "@/lib/auth";
-import { getSupabaseServer } from "@/lib/supabase/server";
+import { getSupabaseServer, isSupabaseConfigured } from "@/lib/supabase/server";
+
+const PROFILE_MEDIA_BUCKET = "profile-media";
 
 function optionalUrl(value: string) {
   if (!value) return null;
@@ -20,18 +23,14 @@ export async function updateProfileAction(formData: FormData) {
   const username = String(formData.get("username") ?? "").trim();
   const robloxUsername = String(formData.get("robloxUsername") ?? "").trim();
   const bio = String(formData.get("bio") ?? "").trim();
-  const avatarUrl = String(formData.get("avatarUrl") ?? "").trim();
-  const bannerUrl = String(formData.get("bannerUrl") ?? "").trim();
   const robloxUrl = String(formData.get("robloxUrl") ?? "").trim();
   const password = String(formData.get("newPassword") ?? "");
 
   if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) throw new Error("Username web harus 3–20 karakter, hanya huruf, angka, dan underscore.");
   if (bio.length > 240) throw new Error("Bio maksimal 240 karakter.");
   if (password && password.length < 10) throw new Error("Password baru minimal 10 karakter.");
-  const avatar = optionalUrl(avatarUrl);
-  const banner = optionalUrl(bannerUrl);
   const roblox = optionalUrl(robloxUrl);
-  if ((avatarUrl && !avatar) || (bannerUrl && !banner) || (robloxUrl && !roblox)) {
+  if (robloxUrl && !roblox) {
     throw new Error("URL harus memakai protokol http atau https.");
   }
 
@@ -42,8 +41,6 @@ export async function updateProfileAction(formData: FormData) {
       username: username.toLowerCase(),
       roblox_username: robloxUsername,
       bio,
-      avatar_url: avatar,
-      banner_url: banner,
       roblox_profile_url: roblox,
       updated_at: new Date().toISOString(),
     })
@@ -58,4 +55,116 @@ export async function updateProfileAction(formData: FormData) {
   revalidatePath("/");
   revalidatePath("/players");
   redirect("/profile?saved=1");
+}
+
+export async function updateLanguageAction(formData: FormData) {
+  const language = String(formData.get("language") ?? "");
+  if (language !== "id" && language !== "en") throw new Error("Bahasa tidak valid.");
+
+  const returnTo = String(formData.get("returnTo") ?? "/profile?languageSaved=1");
+  if (!returnTo.startsWith("/") || returnTo.startsWith("//") || returnTo.includes("\\")) {
+    throw new Error("Tujuan pengalihan bahasa tidak valid.");
+  }
+
+  if (isSupabaseConfigured()) {
+    const supabase = await getSupabaseServer();
+    const { data: { user }, error: authError } = await supabase.auth.getUser();
+    if (authError && authError.name !== "AuthSessionMissingError") {
+      throw new Error(`Gagal memeriksa sesi akun: ${authError.message}`);
+    }
+    if (user) {
+      const { error } = await supabase
+        .from("profiles")
+        .update({ preferred_language: language, updated_at: new Date().toISOString() })
+        .eq("id", user.id);
+      if (error) throw new Error(`Gagal menyimpan preferensi bahasa: ${error.message}`);
+    }
+  }
+
+  const cookieStore = await cookies();
+  cookieStore.set("eio-language", language, {
+    httpOnly: true,
+    maxAge: 60 * 60 * 24 * 365,
+    path: "/",
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+  });
+  redirect(returnTo);
+}
+
+function getOwnMediaPath(url: string | null, userId: string) {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  if (!url || !supabaseUrl) return null;
+
+  try {
+    const parsedUrl = new URL(url);
+    const baseUrl = new URL(supabaseUrl);
+    const prefix = `/storage/v1/object/public/${PROFILE_MEDIA_BUCKET}/`;
+    if (parsedUrl.origin !== baseUrl.origin || !parsedUrl.pathname.startsWith(prefix)) return null;
+    const path = decodeURIComponent(parsedUrl.pathname.slice(prefix.length));
+    const match = path.match(/^([^/]+)\/(avatar|banner)-([0-9a-f-]{36})\.(png|jpe?g)$/i);
+    if (!match || match[1] !== userId) return null;
+    return path;
+  } catch {
+    return null;
+  }
+}
+
+function validateMediaPath(value: string | null, userId: string, kind: "avatar" | "banner") {
+  if (value === null) return null;
+  const match = value.match(/^([^/]+)\/(avatar|banner)-([0-9a-f-]{36})\.(png|jpe?g)$/i);
+  if (!match || match[1] !== userId || match[2] !== kind) {
+    throw new Error(`File ${kind} tidak valid.`);
+  }
+  return value;
+}
+
+export async function saveProfileMediaAction(
+  avatarObjectPath: string | null,
+  bannerObjectPath: string | null,
+): Promise<{ success: true; cleanupWarning: boolean }> {
+  const { user, profile } = await requireSignedInProfile();
+  const avatarPath = validateMediaPath(avatarObjectPath, user.id, "avatar");
+  const bannerPath = validateMediaPath(bannerObjectPath, user.id, "banner");
+  const supabase = await getSupabaseServer();
+
+  const avatarUrl = avatarPath
+    ? supabase.storage.from(PROFILE_MEDIA_BUCKET).getPublicUrl(avatarPath).data.publicUrl
+    : profile.avatar_url;
+  const bannerUrl = bannerPath
+    ? supabase.storage.from(PROFILE_MEDIA_BUCKET).getPublicUrl(bannerPath).data.publicUrl
+    : profile.banner_url;
+
+  const { error } = await supabase
+    .from("profiles")
+    .update({
+      avatar_url: avatarUrl,
+      banner_url: bannerUrl,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", user.id);
+  if (error) throw new Error(`Gagal menyimpan gambar profil: ${error.message}`);
+
+  const currentPaths = new Set([
+    getOwnMediaPath(profile.avatar_url, user.id),
+    getOwnMediaPath(profile.banner_url, user.id),
+  ].filter((path): path is string => path !== null));
+  const nextPaths = new Set([
+    avatarPath ?? getOwnMediaPath(profile.avatar_url, user.id),
+    bannerPath ?? getOwnMediaPath(profile.banner_url, user.id),
+  ].filter((path): path is string => path !== null));
+  const obsoletePaths = [...currentPaths].filter((path) => !nextPaths.has(path));
+  let cleanupWarning = false;
+  if (obsoletePaths.length > 0) {
+    const { error: cleanupError } = await supabase.storage.from(PROFILE_MEDIA_BUCKET).remove(obsoletePaths);
+    if (cleanupError) {
+      console.error("Profile media cleanup failed.", { code: cleanupError.name });
+      cleanupWarning = true;
+    }
+  }
+
+  revalidatePath("/");
+  revalidatePath("/players");
+  revalidatePath("/profile");
+  return { success: true, cleanupWarning };
 }

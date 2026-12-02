@@ -4,18 +4,21 @@ export const GAMES = [
     name: "Eternal Towers of Hell",
     url: "https://www.roblox.com/games/8562822414",
     placeId: 8562822414,
+    universeId: 3264581003,
   },
   {
     code: "TEA",
     name: "The Eternal Abyss",
     url: "https://www.roblox.com/games/15873244701",
     placeId: 15873244701,
+    universeId: 5488708927,
   },
   {
     code: "CSCD",
     name: "Caleb's Soul Crushing Domain",
     url: "https://www.roblox.com/games/10283991824",
     placeId: 10283991824,
+    universeId: 3762953501,
   },
 ] as const;
 

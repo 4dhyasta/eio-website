@@ -1,12 +1,14 @@
-export function DiscordCommunityWidget() {
+import { translate, type Language } from "@/lib/messages";
+
+export function DiscordCommunityWidget({ language }: { language: Language }) {
   const serverId = process.env.NEXT_PUBLIC_DISCORD_SERVER_ID?.trim() ?? "";
   const validServerId = /^\d{17,20}$/.test(serverId);
 
   return (
-    <section className="discord-widget-shell" aria-label="Anggota online Discord EIO">
+    <section className="discord-widget-shell" aria-label={translate(language, "discordWidgetLabel")}>
       {validServerId ? (
         <iframe
-          title="Anggota online server Discord EIO"
+          title={translate(language, "discordWidgetTitle")}
           src={`https://discord.com/widget?id=${serverId}&theme=dark`}
           width="350"
           height="500"
@@ -14,8 +16,8 @@ export function DiscordCommunityWidget() {
         />
       ) : (
         <div className="discord-widget-unconfigured">
-          <strong>Widget Discord belum dikonfigurasi</strong>
-          <span>Isi NEXT_PUBLIC_DISCORD_SERVER_ID dan aktifkan Server Widget di pengaturan Discord.</span>
+          <strong>{translate(language, "discordWidgetUnconfigured")}</strong>
+          <span>{translate(language, "discordWidgetDescription")}</span>
         </div>
       )}
     </section>

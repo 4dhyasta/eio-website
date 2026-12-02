@@ -1,10 +1,11 @@
 import { Info } from "lucide-react";
+import { translate, type Language } from "@/lib/messages";
 
-export function PreviewNotice() {
+export function PreviewNotice({ language }: { language: Language }) {
   return (
     <div className="preview-notice">
       <Info size={16} />
-      <span><strong>Mode preview.</strong> Supabase belum dikonfigurasi, jadi data player dan completion belum tersedia.</span>
+      <span><strong>{translate(language, "previewMode")}.</strong> {translate(language, "previewDataUnavailable")}</span>
     </div>
   );
 }

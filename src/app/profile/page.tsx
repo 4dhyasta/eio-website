@@ -1,54 +1,74 @@
 import Link from "next/link";
 import { ArrowUpRight, Crown, ExternalLink, ImagePlus, Save, ShieldCheck, UserRound } from "lucide-react";
 import { AppShell, AdminBadge } from "@/components/app-shell";
+import { CompletionImportForm } from "@/components/completion-import-form";
+import { ProfileMediaForm } from "@/components/profile-media-form";
 import { SectionHeading } from "@/components/section-heading";
 import { signOutAction } from "@/lib/actions/auth";
-import { updateProfileAction } from "@/lib/actions/profile";
-import { getSignedInProfile } from "@/lib/auth";
+import { updateLanguageAction, updateProfileAction } from "@/lib/actions/profile";
+import { getRequestContext } from "@/lib/i18n";
+import { translate, type Language } from "@/lib/messages";
 import { isSupabaseConfigured } from "@/lib/supabase/server";
 
-export default async function ProfilePage({ searchParams }: { searchParams: Promise<{ saved?: string; access?: string; setup?: string }> }) {
+export default async function ProfilePage({ searchParams }: { searchParams: Promise<{ saved?: string; access?: string; setup?: string; languageSaved?: string }> }) {
   const params = await searchParams;
-  const signedIn = await getSignedInProfile();
+  const { signedIn, language } = await getRequestContext();
+  const t = (key: Parameters<typeof translate>[1]) => translate(language, key);
   if (!isSupabaseConfigured()) {
-    return <AppShell><SectionHeading eyebrow="YOUR SPACE" title="Profile" description="Atur identitas komunitas dan tautkan profil Roblox-mu." /><SetupCard /></AppShell>;
+    return <AppShell><SectionHeading eyebrow={t("yourSpace")} title={t("profile")} description={t("profileDescription")} /><SetupCard language={language} /></AppShell>;
   }
   if (!signedIn) {
-    return <AppShell><SectionHeading eyebrow="YOUR SPACE" title="Profile" description="Login untuk mengelola profil komunitasmu." /><div className="content-card setup-card"><UserRound size={20} /><strong>Login untuk melanjutkan</strong><p>Profil hanya dapat diedit oleh pemilik akun.</p><Link className="button button-primary" href="/login">Login <ArrowUpRight size={14} /></Link></div></AppShell>;
+    return <AppShell><SectionHeading eyebrow={t("yourSpace")} title={t("profile")} description={t("loginToManageProfile")} /><div className="content-card setup-card"><UserRound size={20} /><strong>{t("loginToContinue")}</strong><p>{t("ownerOnlyProfile")}</p><Link className="button button-primary" href="/login">{t("login")} <ArrowUpRight size={14} /></Link></div></AppShell>;
   }
   const { profile } = signedIn;
 
   return (
     <AppShell>
-      <SectionHeading eyebrow="YOUR SPACE" title="Profile settings" description="Kelola identitas web-mu. Password Roblox tidak pernah diminta atau disimpan." action={profile.role === "admin" ? <Link className="button button-outline" href="/admin"><Crown size={15} /> Admin console <ArrowUpRight size={14} /></Link> : undefined} />
-      {params.saved && <div className="success-notice"><ShieldCheck size={16} /> Profil berhasil diperbarui.</div>}
-      {params.access && <div className="form-error">Halaman admin hanya dapat diakses akun dengan role admin.</div>}
+      <SectionHeading eyebrow={t("yourSpace")} title={t("profileSettings")} description={t("profileSettingsDescription")} action={profile.role === "admin" ? <Link className="button button-outline" href="/admin"><Crown size={15} /> {t("adminConsole")} <ArrowUpRight size={14} /></Link> : undefined} />
+      {params.saved && <div className="success-notice"><ShieldCheck size={16} /> {t("profileSaved")}</div>}
+      {params.languageSaved && <div className="success-notice"><ShieldCheck size={16} /> {t("languageSaved")}</div>}
+      {params.access && <div className="form-error">{t("adminAccessDenied")}</div>}
       <section className="content-card settings-card">
-        <div className="settings-title"><div className="settings-icon"><UserRound size={17} /></div><div><h2>Public identity</h2><p>Informasi ini tampil di profil global komunitas.</p></div></div>
+        <div className="settings-title"><div className="settings-icon"><UserRound size={17} /></div><div><h2>{t("publicIdentity")}</h2><p>{t("publicIdentityDescription")}</p></div></div>
         <form action={updateProfileAction} className="settings-form">
           <div className="form-columns">
-            <label className="field"><span>Username web</span><input className="text-input" name="username" defaultValue={profile.username} minLength={3} maxLength={20} required /><small>3–20 karakter; huruf, angka, underscore.</small></label>
-            <label className="field"><span>Username Roblox</span><input className="text-input" name="robloxUsername" defaultValue={profile.roblox_username} maxLength={32} required /></label>
+            <label className="field"><span>{t("webUsername")}</span><input className="text-input" name="username" defaultValue={profile.username} minLength={3} maxLength={20} required /><small>{t("usernameConstraints")}</small></label>
+            <label className="field"><span>{t("robloxUsername")}</span><input className="text-input" name="robloxUsername" defaultValue={profile.roblox_username} maxLength={32} required /></label>
           </div>
-          <label className="field"><span>Bio</span><textarea className="text-input" name="bio" defaultValue={profile.bio ?? ""} maxLength={240} rows={3} placeholder="Sedikit cerita tentang perjalanan obby-mu..." /><small>Maksimal 240 karakter.</small></label>
+          <label className="field"><span>{t("bio")}</span><textarea className="text-input" name="bio" defaultValue={profile.bio ?? ""} maxLength={240} rows={3} placeholder={t("bioPlaceholder")} /><small>{t("bioMaximum")}</small></label>
+          <label className="field"><span>{t("robloxProfileLink")}</span><input className="text-input" type="url" name="robloxUrl" defaultValue={profile.roblox_profile_url ?? ""} placeholder="https://www.roblox.com/users/..." /><small><ExternalLink size={12} /> {t("robloxProfileHelper")}</small></label>
           <div className="settings-divider" />
-          <div className="settings-title settings-subtitle"><div className="settings-icon"><ImagePlus size={17} /></div><div><h2>Profile visuals</h2><p>Gunakan URL gambar https yang bisa diakses publik.</p></div></div>
-          <div className="form-columns">
-            <label className="field"><span>Avatar / PFP URL</span><input className="text-input" type="url" name="avatarUrl" defaultValue={profile.avatar_url ?? ""} placeholder="https://..." /></label>
-            <label className="field"><span>Banner URL</span><input className="text-input" type="url" name="bannerUrl" defaultValue={profile.banner_url ?? ""} placeholder="https://..." /></label>
-          </div>
-          <label className="field"><span>Link profil Roblox</span><input className="text-input" type="url" name="robloxUrl" defaultValue={profile.roblox_profile_url ?? ""} placeholder="https://www.roblox.com/users/..." /><small><ExternalLink size={12} /> Pastikan link mengarah ke profil Roblox-mu.</small></label>
-          <div className="settings-divider" />
-          <div className="settings-title settings-subtitle"><div className="settings-icon"><ShieldCheck size={17} /></div><div><h2>Account security</h2><p>Kosongkan jika tidak ingin mengganti password.</p></div></div>
-          <label className="field password-field"><span>Password web baru</span><input className="text-input" type="password" name="newPassword" autoComplete="new-password" minLength={10} placeholder="Minimal 10 karakter" /></label>
-          <div className="settings-actions"><span>{profile.role === "admin" && <AdminBadge />} Password tersimpan aman lewat Supabase Auth.</span><button className="button button-primary" type="submit"><Save size={15} /> Simpan perubahan</button></div>
+          <div className="settings-title settings-subtitle"><div className="settings-icon"><ShieldCheck size={17} /></div><div><h2>{t("accountSecurity")}</h2><p>{t("passwordSecurity")}</p></div></div>
+          <label className="field password-field"><span>{t("newWebPassword")}</span><input className="text-input" type="password" name="newPassword" autoComplete="new-password" minLength={10} placeholder={t("passwordMinimum")} /></label>
+          <div className="settings-actions"><span>{profile.role === "admin" && <AdminBadge />} {t("passwordStoredBySupabase")}</span><button className="button button-primary" type="submit"><Save size={15} /> {t("saveChanges")}</button></div>
         </form>
       </section>
-      <form action={signOutAction} className="signout-form"><button type="submit">Logout</button></form>
+      <section className="content-card settings-card">
+        <div className="settings-title"><div className="settings-icon"><ImagePlus size={17} /></div><div><h2>{t("profileVisuals")}</h2><p>{t("profileImageRequirements")}</p></div></div>
+        <ProfileMediaForm
+          userId={profile.id}
+          avatarUrl={profile.avatar_url}
+          bannerUrl={profile.banner_url}
+          language={language}
+        />
+      </section>
+      <section className="content-card settings-card language-card">
+        <div className="settings-title"><div className="settings-icon"><span>文</span></div><div><h2>{t("languagePreference")}</h2><p>{t("languagePreferenceDescription")}</p></div></div>
+        <form action={updateLanguageAction} className="language-form">
+          <label className="field"><span>{t("languagePreference")}</span><select className="text-input" name="language" defaultValue={profile.preferred_language}><option value="id">{t("languageIndonesian")}</option><option value="en">{t("languageEnglish")}</option></select></label>
+          <input type="hidden" name="returnTo" value="/profile?languageSaved=1" />
+          <button className="button button-outline" type="submit"><Save size={15} /> {t("saveLanguage")}</button>
+        </form>
+      </section>
+      <section className="content-card settings-card import-card">
+        <div className="settings-title"><div className="settings-icon"><ShieldCheck size={17} /></div><div><h2>{t("importTitle")}</h2><p>{t("importDescription")}</p></div></div>
+        <CompletionImportForm language={language} />
+      </section>
+      <form action={signOutAction} className="signout-form"><button type="submit">{t("logout")}</button></form>
     </AppShell>
   );
 }
 
-function SetupCard() {
-  return <div className="content-card setup-card"><ShieldCheck size={20} /><strong>Backend belum dikonfigurasi</strong><p>Tambahkan project Supabase dan jalankan migration sebelum membuat atau mengedit profil.</p><Link href="/signup" className="text-link">Lihat halaman sign up <ArrowUpRight size={14} /></Link></div>;
+function SetupCard({ language }: { language: Language }) {
+  return <div className="content-card setup-card"><ShieldCheck size={20} /><strong>{translate(language, "setupRequired")}</strong><p>{translate(language, "setupDescription")}</p><Link href="/signup" className="text-link">{translate(language, "seeSignup")} <ArrowUpRight size={14} /></Link></div>;
 }

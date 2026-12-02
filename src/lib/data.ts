@@ -2,6 +2,7 @@ import { getSupabaseServer, isSupabaseConfigured } from "@/lib/supabase/server";
 import catalogData from "@/lib/sclp-towers.json";
 import wikiPageData from "@/lib/wiki-tower-pages.json";
 import { GAMES, type GameCode } from "@/lib/games";
+import { translate, type Language } from "@/lib/messages";
 
 type TowerWikiPage = {
   gameCode: GameCode;
@@ -75,7 +76,7 @@ const catalogTowers: Tower[] = catalogData.map((tower) => ({
   wikiImagePage: getWikiImagePage(tower.gameCode, tower.sourceId),
 }));
 
-export async function getCommunityData(): Promise<CommunityData> {
+export async function getCommunityData(language: Language = "id"): Promise<CommunityData> {
   if (!isSupabaseConfigured()) {
     return { players: [], towers: catalogTowers, preview: true };
   }
@@ -129,7 +130,7 @@ export async function getCommunityData(): Promise<CommunityData> {
         avatarUrl: profile.avatar_url,
         robloxUrl: profile.roblox_profile_url,
         role: profile.role,
-        hardest: completion?.difficulty ?? "Belum ada",
+        hardest: completion?.difficulty ?? translate(language, "noCompletion"),
         hardestRank: completion?.rank ?? 0,
         total: completion?.count ?? 0,
         completedTowerIds: completion?.towerIds ?? [],

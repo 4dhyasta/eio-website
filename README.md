@@ -7,7 +7,7 @@ Elite Indonesian Obbyist (ada lawan kah :cool:)
 1. Install Node.js 20.9 or newer.
 2. Run `npm install`.
 3. Copy `.env.example` to `.env.local` and fill in the Supabase project URL, anon key, and service-role key. Keep the service-role key server-only.
-4. Run both SQL files in `supabase/migrations/` in filename order.
+4. Run all SQL files in `supabase/migrations/` in filename order.
 5. Disable email confirmations in Supabase Auth for username-only sign up.
 6. Run `npm run dev`, then open `http://localhost:3000`.
 
@@ -25,9 +25,11 @@ Refresh the available wiki article links with `npm run sync:wiki-pages`; this re
 
 The dashboard uses Discord's official server widget, which shows live online members and the join button. In Discord, enable **Server Widget** in the server settings and choose a widget invite channel. Copy the server ID (enable Developer Mode, then right-click the server and choose **Copy Server ID**) and set `NEXT_PUBLIC_DISCORD_SERVER_ID` in `.env.local`. Restart `npm run dev` after changing local environment variables. The widget is disabled in the preview until a valid ID is configured.
 
-## Completion verification
+## Completion verification and import
 
-The app does not scrape Roblox or claim automatic completion detection. Admins review evidence and record verified clears from `/admin`. Only verified completion rows contribute to player rankings and victor counts.
+The profile page can request earned game badges through TowerStats. Add `TOWERSTATS_API_KEY` as a server-only environment variable locally and in Vercel; never use a `NEXT_PUBLIC_` prefix or commit the key. Badge names are matched exactly (ignoring letter case and repeated whitespace) to towers in the same game. Matched records are submitted as pending and do not affect rankings until an admin verifies them. Unmatched badges are skipped.
+
+Admins can also review evidence and record verified completions from `/admin`. Only verified completion rows contribute to player rankings and victor counts.
 
 ## Routes
 
@@ -37,7 +39,7 @@ The app does not scrape Roblox or claim automatic completion detection. Admins r
 - `/signup`, `/login`, `/profile` — account flows and profile settings
 - `/admin` — tower, player, and completion management
 
-Profile avatar and banner currently use public image URLs rather than file uploads.
+Profile pictures and banners are uploaded as PNG or JPG/JPEG files to the public `profile-media` Supabase Storage bucket (up to 8 MB per image). Apply `202612010004_profile_media_storage.sql` in filename order to create the bucket and owner-only upload/delete policies.
 
 ## Upload to GitHub and deploy to Vercel
 
@@ -56,5 +58,5 @@ Profile avatar and banner currently use public image URLs rather than file uploa
    If Git already has a remote, inspect it with `git remote -v` and use that remote instead of running `git init` or adding another one. Keep `.env.local` private; `.gitignore` excludes environment files.
 
 3. Sign in to [Vercel](https://vercel.com) with GitHub, choose **Add New → Project**, and import `eio-website`. Vercel detects Next.js and builds it on each push to `main`.
-4. In the Vercel project settings, add `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and `NEXT_PUBLIC_DISCORD_SERVER_ID` for the environments you use. Never put the service-role key in a `NEXT_PUBLIC_` variable or commit it to GitHub.
-5. Apply both SQL migrations to the production Supabase project, configure its Auth site/redirect URLs to your Vercel domain, then deploy. If you add or change environment variables later, redeploy the project.
+4. In the Vercel project settings, add `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_DISCORD_SERVER_ID`, and (if using completion import) `TOWERSTATS_API_KEY` for the environments you use. Never put a server secret in a `NEXT_PUBLIC_` variable or commit it to GitHub.
+5. Apply all SQL migrations to the production Supabase project in filename order, configure its Auth site/redirect URLs to your Vercel domain, then deploy. If you add or change environment variables later, redeploy the project.

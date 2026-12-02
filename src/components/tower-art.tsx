@@ -1,16 +1,19 @@
 import { ExternalLink } from "lucide-react";
 import type { Tower } from "@/lib/data";
+import { translate, type Language } from "@/lib/messages";
 
 export function TowerArt({
   tower,
   variant,
   label,
   badge,
+  language,
 }: {
   tower: Tower;
   variant: "card" | "detail";
   label: string;
   badge?: string;
+  language: Language;
 }) {
   return (
     <div className={`tower-art tower-art-${variant}`}>
@@ -18,10 +21,10 @@ export function TowerArt({
         <strong>{tower.gameCode}</strong>
         {tower.wikiImagePage ? (
           <a href={tower.wikiImagePage.sourceUrl} target="_blank" rel="noreferrer">
-            Lihat gambar di {tower.wikiImagePage.wikiName} <ExternalLink size={12} />
+            {translate(language, "viewImageAt")} {tower.wikiImagePage.wikiName} <ExternalLink size={12} />
           </a>
         ) : (
-          <span>Gambar belum tersedia di wiki</span>
+          <span>{translate(language, "wikiImageUnavailable")}</span>
         )}
       </div>
       <span className="tower-art-label">{label}</span>

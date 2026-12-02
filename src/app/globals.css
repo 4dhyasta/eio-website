@@ -533,7 +533,7 @@ input[type="date"].text-input { color-scheme: dark; }
 @media (min-width: 1000px) and (orientation: landscape) {
   .dashboard-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(330px, .92fr); gap: clamp(32px, 5vw, 76px); align-items: start; }
   .dashboard-main .discord-widget-shell { margin: 0 0 30px; }
-  .top-player-billboard { display: block; padding-top: 8px; }
+  .top-player-billboard { display: block; padding-top: 83px; }
 }
 @media (max-width: 580px) {
   .sidebar { display: none; }

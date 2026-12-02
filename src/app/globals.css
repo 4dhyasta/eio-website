@@ -310,10 +310,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .back-link { display: inline-flex; align-items: center; gap: 7px; color: #88939b; font-size: 10px; margin: 0 0 17px; }
 .back-link:hover { color: var(--blue); }
 .profile-hero { position: relative; border: 1px solid #273139; border-radius: 8px; overflow: hidden; background: #111417; }
-.profile-banner { width: 100%; aspect-ratio: 3.2; position: relative; overflow: hidden; background: radial-gradient(ellipse at 76% 10%, #1a3e50, transparent 45%), linear-gradient(110deg,#14191d,#101316 70%); }
+.profile-banner { width: 100%; height: clamp(120px, 22vw, 260px); position: relative; overflow: hidden; background: radial-gradient(ellipse at 76% 10%, #1a3e50, transparent 45%), linear-gradient(110deg,#14191d,#101316 70%); }
 .profile-banner-image { z-index: 0; object-fit: cover; object-position: center; }
-.profile-banner:after { content: ""; position: absolute; z-index: 1; inset: 0; opacity: .25; background-image: linear-gradient(#9fd4f212 1px,transparent 1px),linear-gradient(90deg,#9fd4f212 1px,transparent 1px); background-size: 24px 24px; mask-image: linear-gradient(90deg,transparent,black); pointer-events: none; }
-.profile-banner > span { position: absolute; z-index: 2; right: 14px; top: 13px; color: #6e8a98; font-size: 8px; letter-spacing: 1.2px; }
+.profile-banner:before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(180deg, transparent 58%, #111417 100%); pointer-events: none; }
+.profile-banner:after { content: ""; position: absolute; z-index: 2; inset: 0; opacity: .25; background-image: linear-gradient(#9fd4f212 1px,transparent 1px),linear-gradient(90deg,#9fd4f212 1px,transparent 1px); background-size: 24px 24px; mask-image: linear-gradient(90deg,transparent,black); pointer-events: none; }
+.profile-banner > span { position: absolute; z-index: 3; right: 14px; top: 13px; color: #6e8a98; font-size: 8px; letter-spacing: 1.2px; }
 .profile-main { display: flex; align-items: center; gap: 13px; padding: 0 21px 14px; margin-top: -26px; position: relative; }
 .profile-avatar { width: 63px; height: 63px; border: 3px solid #111417; font-size: 22px; background: #1c303a; }
 .profile-identity { flex: 1; padding-top: 23px; min-width: 0; }

@@ -112,7 +112,8 @@ export async function getCommunityData(language: Language = "id"): Promise<Commu
   const clearsByTower = new Map<string, number>();
 
   for (const completion of completionsResult.data ?? []) {
-    const tower = completion.towers?.[0];
+    const towerRelation = completion.towers;
+    const tower = Array.isArray(towerRelation) ? towerRelation[0] : towerRelation;
     if (!tower) continue;
 
     const current = completionsByPlayer.get(completion.player_id);

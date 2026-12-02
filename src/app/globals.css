@@ -310,7 +310,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .back-link { display: inline-flex; align-items: center; gap: 7px; color: #88939b; font-size: 10px; margin: 0 0 17px; }
 .back-link:hover { color: var(--blue); }
 .profile-hero { position: relative; border: 1px solid #273139; border-radius: 8px; overflow: hidden; background: #111417; }
-.profile-banner { height: 123px; position: relative; overflow: hidden; background: radial-gradient(ellipse at 76% 10%, #1a3e50, transparent 45%), linear-gradient(110deg,#14191d,#101316 70%); }
+.profile-banner { width: 100%; aspect-ratio: 3.2; position: relative; overflow: hidden; background: radial-gradient(ellipse at 76% 10%, #1a3e50, transparent 45%), linear-gradient(110deg,#14191d,#101316 70%); }
 .profile-banner-image { z-index: 0; object-fit: cover; object-position: center; }
 .profile-banner:after { content: ""; position: absolute; z-index: 1; inset: 0; opacity: .25; background-image: linear-gradient(#9fd4f212 1px,transparent 1px),linear-gradient(90deg,#9fd4f212 1px,transparent 1px); background-size: 24px 24px; mask-image: linear-gradient(90deg,transparent,black); pointer-events: none; }
 .profile-banner > span { position: absolute; z-index: 2; right: 14px; top: 13px; color: #6e8a98; font-size: 8px; letter-spacing: 1.2px; }
@@ -378,7 +378,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .media-preview { display: grid; place-items: center; overflow: hidden; border: 1px solid #30373d; background: #0c0e10; color: #78838b; }
 .media-preview img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .avatar-media-preview { width: 72px; height: 72px; border-radius: 50%; }
-.banner-media-preview { width: 100%; max-width: 320px; height: 90px; border-radius: 6px; }
+.banner-media-preview { width: 100%; max-width: 320px; aspect-ratio: 3.2; border-radius: 6px; }
 .profile-media-hint { margin: 0; color: #79838b; font-size: 9px; }
 .profile-media-form .form-error, .profile-media-form .success-notice { margin: 0; }
 .crop-dialog-backdrop { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 18px; background: #000b; }

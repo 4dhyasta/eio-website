@@ -65,6 +65,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
             <label className="field"><span>{t("webUsername")}</span><input className="text-input" name="username" defaultValue={profile.username} minLength={3} maxLength={20} required /><small>{t("usernameConstraints")}</small></label>
             <label className="field"><span>{t("robloxUsername")}</span><input className="text-input" name="robloxUsername" defaultValue={profile.roblox_username} maxLength={32} required /></label>
           </div>
+          <label className="field"><span>{t("profileLabel")}</span><input className="text-input" name="profileLabel" defaultValue={profile.profile_label} maxLength={24} required /><small>{t("profileLabelHelper")}</small></label>
           <label className="field"><span>{t("bio")}</span><textarea className="text-input" name="bio" defaultValue={profile.bio ?? ""} maxLength={240} rows={3} placeholder={t("bioPlaceholder")} /><small>{t("bioMaximum")}</small></label>
           <label className="field"><span>{t("robloxProfileLink")}</span><input className="text-input" type="url" name="robloxUrl" defaultValue={profile.roblox_profile_url ?? ""} placeholder="https://www.roblox.com/users/..." /><small><ExternalLink size={12} /> {t("robloxProfileHelper")}</small></label>
           <div className="settings-divider" />

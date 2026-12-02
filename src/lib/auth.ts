@@ -11,7 +11,7 @@ export const getSignedInProfile = cache(async function getSignedInProfile() {
 
   const { data: profile, error } = await supabase
     .from("profiles")
-    .select("id,username,roblox_username,bio,avatar_url,banner_url,roblox_profile_url,role,preferred_language")
+    .select("id,username,roblox_username,profile_label,bio,avatar_url,banner_url,roblox_profile_url,role,preferred_language")
     .eq("id", user.id)
     .single();
 

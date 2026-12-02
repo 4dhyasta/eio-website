@@ -28,7 +28,7 @@ export default async function PlayerProfilePage({ params }: { params: Promise<{ 
           <div className="avatar profile-avatar">{player.avatarUrl ? <Image src={player.avatarUrl} alt="" width={63} height={63} unoptimized /> : player.username.charAt(0).toUpperCase()}</div>
           <div className="profile-identity">
             <div className="profile-name">{player.username}{player.role === "admin" && <AdminBadge />}</div>
-            <div className="profile-roblox">@{player.robloxUsername} <span className="profile-separator">·</span> {t("communityClimber")}</div>
+            <div className="profile-roblox">@{player.robloxUsername} <span className="profile-separator">·</span> {player.profileLabel}</div>
           </div>
           {player.robloxUrl && <a className="button button-outline profile-roblox-link" href={player.robloxUrl} target="_blank" rel="noreferrer">{t("robloxProfileLink")} <ExternalLink size={14} /></a>}
         </div>

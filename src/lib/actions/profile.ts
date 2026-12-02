@@ -22,11 +22,13 @@ export async function updateProfileAction(formData: FormData) {
   const { user } = await requireSignedInProfile();
   const username = String(formData.get("username") ?? "").trim();
   const robloxUsername = String(formData.get("robloxUsername") ?? "").trim();
+  const profileLabel = String(formData.get("profileLabel") ?? "").trim();
   const bio = String(formData.get("bio") ?? "").trim();
   const robloxUrl = String(formData.get("robloxUrl") ?? "").trim();
   const password = String(formData.get("newPassword") ?? "");
 
   if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) throw new Error("Username web harus 3–20 karakter, hanya huruf, angka, dan underscore.");
+  if (profileLabel.length < 1 || profileLabel.length > 24) throw new Error("Label profil harus 1–24 karakter.");
   if (bio.length > 240) throw new Error("Bio maksimal 240 karakter.");
   if (password && password.length < 10) throw new Error("Password baru minimal 10 karakter.");
   const roblox = optionalUrl(robloxUrl);
@@ -40,6 +42,7 @@ export async function updateProfileAction(formData: FormData) {
     .update({
       username: username.toLowerCase(),
       roblox_username: robloxUsername,
+      profile_label: profileLabel.toLowerCase(),
       bio,
       roblox_profile_url: roblox,
       updated_at: new Date().toISOString(),

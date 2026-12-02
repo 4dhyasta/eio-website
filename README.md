@@ -32,8 +32,6 @@
 3. On your profile, use **Sync all badges** to check all three games at once. The website matches awarded badge IDs against its tower catalog.
 4. Matched completions appear immediately in player rankings and tower victor lists. Contact an admin if a report needs correction or removal.
 
-No TowerStats API key is required. To apply the Supabase migrations, open each linked `.sql` file, copy its entire contents into Supabase SQL Editor, and click **Run**—do not enter the filename as SQL. Run [the tower badge catalog migration](./supabase/migrations/202612020002_tower_badge_catalog.sql) first, then [the public completions migration](./supabase/migrations/202612020003_public_self_reported_completions.sql). The first loads known tower-badge IDs; the second makes synced completions visible publicly. Both can be run again safely.
-
 ## Tower data
 
 Tower names and difficulties are based on [SCLP Towers](https://sclp.pro/?page=towers). TowerStats awarded badge IDs are matched to this catalog.
@@ -65,10 +63,6 @@ See the [EToH Wiki](https://jtoh.fandom.com/wiki/Eternal_Towers_of_Hell_Wiki), [
 2. Lengkapi profil dan, bila perlu, unggah foto profil atau banner PNG/JPG.
 3. Di profil, tekan **Sinkronkan semua badge** untuk memeriksa ketiga game sekaligus. Website mencocokkan ID badge yang didapat dengan katalog tower.
 4. Completion yang cocok langsung tampil di peringkat player dan daftar victor tower. Hubungi admin jika ada laporan yang perlu diperbaiki atau dihapus.
-
-TowerStats API key tidak diperlukan. Di Supabase SQL Editor, jalankan `202612020002_tower_badge_catalog.sql`, lalu `202612020003_public_self_reported_completions.sql` dari folder `supabase/migrations`. Migration pertama memuat ID badge tower yang diketahui; migration kedua membuat hasil sync terlihat oleh publik. Keduanya aman dijalankan ulang.
-
-Catatan: Supabase SQL Editor hanya menerima kode SQL. Buka file migration, salin seluruh isinya ke editor, lalu klik **Run**; jangan hanya mengetik nama file.
 
 ## Data tower
 

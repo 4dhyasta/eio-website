@@ -4,7 +4,7 @@ import Image from "next/image";
 import Cropper, { type Area } from "react-easy-crop";
 import type { ChangeEvent, FormEvent } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ImagePlus, Upload, UserRound, X } from "lucide-react";
+import { ImagePlus, Save, UserRound, X } from "lucide-react";
 import { saveProfileMediaAction } from "@/lib/actions/profile";
 import { translate, type Language } from "@/lib/messages";
 import { getSupabaseBrowser, PROFILE_MEDIA_BUCKET } from "@/lib/supabase/browser";
@@ -15,7 +15,7 @@ type CroppedFiles = Partial<Record<MediaKind, File>>;
 type PreviewUrls = Partial<Record<MediaKind, string>>;
 type CropTarget = { kind: MediaKind; file: File; sourceUrl: string };
 
-function createCroppedFile(sourceUrl: string, area: Area, originalFile: File, kind: MediaKind): Promise<File> {
+function createCroppedFile(sourceUrl: string, area: Area, originalFile: File): Promise<File> {
   return new Promise((resolve, reject) => {
     const image = new window.Image();
     image.onload = () => {
@@ -45,8 +45,7 @@ function createCroppedFile(sourceUrl: string, area: Area, originalFile: File, ki
             reject(new Error("Could not export the cropped image."));
             return;
           }
-          const extension = originalFile.type === "image/png" ? "png" : "jpg";
-          resolve(new File([blob], `${kind}.${extension}`, {
+          resolve(new File([blob], originalFile.name, {
             type: originalFile.type,
             lastModified: Date.now(),
           }));
@@ -68,9 +67,21 @@ function getMediaErrorKey(error: unknown) {
       ? Number(error.statusCode)
       : 0;
 
-  if (message.includes("bucket not found")) return "profileImageBucketMissing";
+  if (message.includes("supabase belum dikonfigurasi")) return "profileImageSupabaseConfig";
+  if (message.includes("bucket not found") || status === 404) return "profileImageBucketMissing";
+  if (
+    status === 413
+    || message.includes("maximum allowed")
+    || message.includes("payload too large")
+  ) {
+    return "profileImageSizeError";
+  }
+  if (message.includes("failed to fetch") || message.includes("network")) {
+    return "profileImageNetworkError";
+  }
   if (
     status === 401
+    || status === 403
     || message.includes("row-level security")
     || message.includes("permission denied")
     || message.includes("not authorized")
@@ -101,6 +112,8 @@ export function ProfileMediaForm({
   const [croppedArea, setCroppedArea] = useState<Area | null>(null);
   const [croppedFiles, setCroppedFiles] = useState<CroppedFiles>({});
   const [previewUrls, setPreviewUrls] = useState<PreviewUrls>({});
+  const avatarInputRef = useRef<HTMLInputElement>(null);
+  const bannerInputRef = useRef<HTMLInputElement>(null);
   const objectUrls = useRef(new Set<string>());
   const t = (key: Parameters<typeof translate>[1], values?: Record<string, string | number>) =>
     translate(language, key, values);
@@ -154,7 +167,7 @@ export function ProfileMediaForm({
     setCropPending(true);
     setError("");
     try {
-      const file = await createCroppedFile(cropTarget.sourceUrl, croppedArea, cropTarget.file, cropTarget.kind);
+      const file = await createCroppedFile(cropTarget.sourceUrl, croppedArea, cropTarget.file);
       if (file.size > MAX_FILE_SIZE) {
         setError(t("profileImageSizeError"));
         return;
@@ -241,39 +254,75 @@ export function ProfileMediaForm({
     <>
       <form className="profile-media-form" onSubmit={handleSubmit}>
         <div className="profile-media-fields">
-          <label className="field">
+          <div className="field media-field">
             <span>{t("avatarUploadLabel")}</span>
             <span className="media-preview avatar-media-preview">
               {avatarPreview ? <Image src={avatarPreview} alt="" width={72} height={72} unoptimized /> : <UserRound size={24} />}
             </span>
             <input
-              className="text-input"
+              ref={avatarInputRef}
+              className="media-file-input"
+              id="avatar-file"
+              tabIndex={-1}
+              aria-label={t("avatarUploadLabel")}
               type="file"
               accept=".png,.jpg,.jpeg,image/png,image/jpeg"
               onChange={(event) => selectImage("avatar", event)}
               disabled={pending || cropPending}
             />
-            {croppedFiles.avatar && <small>{t("profileImageReady")}</small>}
-          </label>
-          <label className="field">
+            <button
+              className="button button-outline media-select-button"
+              type="button"
+              onClick={() => avatarInputRef.current?.click()}
+              disabled={pending || cropPending}
+            >
+              <ImagePlus size={15} />
+              {croppedFiles.avatar ? t("changeImage") : t("selectImage")}
+            </button>
+            <small className="media-file-name">
+              {croppedFiles.avatar?.name ?? t("noImageSelected")}
+              {croppedFiles.avatar && <span> · {t("profileImageReady")}</span>}
+            </small>
+          </div>
+          <div className="field media-field">
             <span>{t("bannerUploadLabel")}</span>
             <span className="media-preview banner-media-preview">
               {bannerPreview ? <Image src={bannerPreview} alt="" width={320} height={100} unoptimized /> : <ImagePlus size={24} />}
             </span>
             <input
-              className="text-input"
+              ref={bannerInputRef}
+              className="media-file-input"
+              id="banner-file"
+              tabIndex={-1}
+              aria-label={t("bannerUploadLabel")}
               type="file"
               accept=".png,.jpg,.jpeg,image/png,image/jpeg"
               onChange={(event) => selectImage("banner", event)}
               disabled={pending || cropPending}
             />
-            {croppedFiles.banner && <small>{t("profileImageReady")}</small>}
-          </label>
+            <button
+              className="button button-outline media-select-button"
+              type="button"
+              onClick={() => bannerInputRef.current?.click()}
+              disabled={pending || cropPending}
+            >
+              <ImagePlus size={15} />
+              {croppedFiles.banner ? t("changeImage") : t("selectImage")}
+            </button>
+            <small className="media-file-name">
+              {croppedFiles.banner?.name ?? t("noImageSelected")}
+              {croppedFiles.banner && <span> · {t("profileImageReady")}</span>}
+            </small>
+          </div>
         </div>
-        <p className="profile-media-hint">{t("profileImageRequirements")}</p>
-        <button className="button button-outline" type="submit" disabled={pending || cropPending}>
-          <Upload size={15} />
-          {pending ? t("profileImageUploading") : t("profileImageUploadButton")}
+        <p className="profile-media-hint">{t("profileImageSteps")} {t("profileImageRequirements")}</p>
+        <button
+          className="button button-primary media-save-button"
+          type="submit"
+          disabled={pending || cropPending || (!croppedFiles.avatar && !croppedFiles.banner)}
+        >
+          <Save size={15} />
+          {pending ? t("profileImageUploading") : t("saveProfileMedia")}
         </button>
         {error && <p className="form-error" role="alert">{error}</p>}
         {notice && <p className="success-notice" role="status">{notice}</p>}

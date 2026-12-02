@@ -10,6 +10,7 @@ type TowerWikiPage = {
   name: string;
   sourceUrl: string;
   wikiName: string;
+  imageUrl?: string | null;
 };
 
 export type Tower = {

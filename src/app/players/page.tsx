@@ -14,7 +14,7 @@ export default async function PlayersPage() {
   const t = (key: Parameters<typeof translate>[1], values?: Record<string, string | number>) => translate(language, key, values);
   return (
     <AppShell>
-      <SectionHeading eyebrow={t("theClimbers")} title={t("playerList")} description={t("playersDescription")} action={<div className="count-pill"><Users size={15} /> {t("playersCount", { count: players.length })}</div>} />
+      <SectionHeading eyebrow={t("theObbyists")} title={t("playerList")} description={t("playersDescription")} action={<div className="count-pill"><Users size={15} /> {t("playersCount", { count: players.length })}</div>} />
       {preview && <PreviewNotice language={language} />}
       <div className="list-toolbar">
         <div className="search-field"><Search size={16} /><span>{t("sortByHardest")}</span></div>

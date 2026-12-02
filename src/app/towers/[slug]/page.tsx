@@ -38,7 +38,7 @@ export default async function TowerProfilePage({ params }: { params: Promise<{ s
         <div className="content-card profile-metric"><span className="eyebrow"><span /> {t("location")}</span><strong className="difficulty-metric">{tower.location || "—"}</strong></div>
       </div>
       <section className="content-card profile-completions">
-        <div className="card-heading"><div><div className="eyebrow"><span /> {t("theClimbers")}</div><h2>{t("completionList")}</h2></div><span className="count-pill"><Users size={14} /> {t("playersCount", { count: victors.length })}</span></div>
+        <div className="card-heading"><div><div className="eyebrow"><span /> {t("theObbyists")}</div><h2>{t("completionList")}</h2></div><span className="count-pill"><Users size={14} /> {t("playersCount", { count: victors.length })}</span></div>
         <div className="victory-list">
           {victors.map((player) => <Link className="victory-row" href={`/players/${encodeURIComponent(player.username)}`} key={player.id}><span className="avatar">{player.username.slice(0, 1).toUpperCase()}</span><span><strong>{player.username}</strong><small>@{player.robloxUsername} · {player.selfReportedTowerIds.includes(tower.id) ? t("selfReported") : t("verified")}</small></span><Trophy size={15} /></Link>)}
           {victors.length === 0 && <div className="empty-state compact-empty"><Mountain size={20} /><strong>{t("noVerifiedCompletionForTower")}</strong><span>{t("selfReportedAppearImmediately")}</span></div>}

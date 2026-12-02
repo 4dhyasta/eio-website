@@ -22,7 +22,7 @@ export default async function PlayerProfilePage({ params }: { params: Promise<{ 
       <section className="profile-hero">
         <div className="profile-banner">
           {player.bannerUrl && <Image className="profile-banner-image" src={player.bannerUrl} alt="" fill unoptimized />}
-          <span>CLIMBER / {player.username.toUpperCase()}</span>
+          <span>OBBYIST / {player.username.toUpperCase()}</span>
         </div>
         <div className="profile-main">
           <div className="avatar profile-avatar">{player.avatarUrl ? <Image src={player.avatarUrl} alt="" width={63} height={63} unoptimized /> : player.username.charAt(0).toUpperCase()}</div>

@@ -2,20 +2,22 @@
 -- The "Beat the " prefix is removed before exact normalized name matching.
 -- Source: https://badges.roblox.com/v1/universes/{universeId}/badges
 
-create table public.tower_badges (
+create table if not exists public.tower_badges (
   badge_id bigint primary key check (badge_id > 0),
   tower_id uuid not null references public.towers (id) on delete cascade,
   created_at timestamptz not null default now()
 );
 
-create index tower_badges_tower_id_idx on public.tower_badges (tower_id);
+create index if not exists tower_badges_tower_id_idx on public.tower_badges (tower_id);
 
 alter table public.tower_badges enable row level security;
 
+drop policy if exists "Tower badges are publicly readable" on public.tower_badges;
 create policy "Tower badges are publicly readable"
   on public.tower_badges for select
   using (true);
 
+drop policy if exists "Admins manage tower badges" on public.tower_badges;
 create policy "Admins manage tower badges"
   on public.tower_badges for all to authenticated
   using (public.is_admin())
@@ -363,7 +365,7 @@ set tower_id = excluded.tower_id;
 
 do $$
 begin
-  if (select count(*) from public.tower_badges) <> 327 then
+  if (select count(*) from public.tower_badges) < 327 then
     raise exception 'Expected 327 mapped tower badges; verify that the SCLP tower catalog migration ran first';
   end if;
 end;

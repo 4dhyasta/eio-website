@@ -2,25 +2,21 @@
 
 import { revalidatePath } from "next/cache";
 import { requireSignedInProfile } from "@/lib/auth";
-import { GAMES, type GameCode } from "@/lib/games";
 import { getRequestContext } from "@/lib/i18n";
 import { translate } from "@/lib/messages";
 import { getSupabaseServer } from "@/lib/supabase/server";
 
 export type CompletionImportState = { error?: string; notice?: string };
 
-type Badge = { id: number; name: string };
-type TowerRow = { id: string; game_code: GameCode; name: string };
+type BadgeAward = { id: string; completedAt: string | null };
 type ImportErrorKey =
   | "importRobloxApiError"
   | "importRobloxResponseError"
-  | "importTowerStatsKeyError"
+  | "importTowerStatsPrivate"
   | "importTowerStatsRateLimit"
   | "importTowerStatsServiceError"
   | "importTowerStatsRequestError"
-  | "importTowerStatsNotFound"
   | "importTowerStatsResponseError"
-  | "importPartialGameSyncFailure"
   | "importDatabaseError";
 
 class ImportFailure extends Error {
@@ -37,47 +33,30 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function parseBadges(payload: unknown): Badge[] {
-  const entries = Array.isArray(payload)
-    ? payload
-    : isRecord(payload) && Array.isArray(payload.data)
-      ? payload.data
-      : isRecord(payload) && Array.isArray(payload.badges)
-        ? payload.badges
-        : null;
-
-  if (!entries) {
-    throw new ImportFailure("importTowerStatsResponseError", undefined, "Unsupported TowerStats badge response.");
+function parseBadgeAwards(payload: unknown): BadgeAward[] {
+  if (isRecord(payload) && payload.error === "private") {
+    throw new ImportFailure("importTowerStatsPrivate");
+  }
+  if (isRecord(payload) && payload.error === "api") {
+    throw new ImportFailure("importTowerStatsServiceError");
+  }
+  if (!Array.isArray(payload)) {
+    throw new ImportFailure("importTowerStatsResponseError", undefined, "Unsupported TowerStats badge-check response.");
   }
 
-  return entries.map((entry) => {
+  return payload.map((entry) => {
     if (
-      !isRecord(entry)
-      || typeof entry.id !== "number"
-      || !Number.isSafeInteger(entry.id)
-      || entry.id <= 0
-      || typeof entry.name !== "string"
-      || !entry.name.trim()
+      !Array.isArray(entry)
+      || (typeof entry[0] !== "number" && typeof entry[0] !== "string")
+      || !/^\d+$/.test(String(entry[0]))
     ) {
-      throw new ImportFailure("importTowerStatsResponseError", undefined, "Invalid TowerStats badge record.");
+      throw new ImportFailure("importTowerStatsResponseError", undefined, "Invalid TowerStats awarded badge record.");
     }
-    return { id: entry.id, name: entry.name.trim() };
+    const awardedAt = typeof entry[1] === "string" && !Number.isNaN(Date.parse(entry[1]))
+      ? new Date(entry[1]).toISOString()
+      : null;
+    return { id: String(entry[0]), completedAt: awardedAt };
   });
-}
-
-function getProviderError(body: string) {
-  try {
-    const payload: unknown = JSON.parse(body);
-    if (isRecord(payload)) {
-      for (const key of ["error", "message", "detail"]) {
-        const value = payload[key];
-        if (typeof value === "string" && value.trim()) return value.trim().slice(0, 180);
-      }
-    }
-  } catch {
-    // The provider may return an HTML or plain-text error body.
-  }
-  return body.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 180);
 }
 
 async function getRobloxUserId(username: string): Promise<number | null> {
@@ -104,27 +83,25 @@ async function getRobloxUserId(username: string): Promise<number | null> {
   return user.id;
 }
 
-async function getGameBadges(userId: number, universeId: number, gameCode: GameCode, apiKey: string): Promise<Badge[]> {
-  const response = await fetch("https://api.towerstats.com/api/game_badges", {
-    method: "POST",
-    headers: { "content-type": "application/json", apiKey },
-    body: JSON.stringify({ id: userId, universe_id: universeId }),
-    cache: "no-store",
-    signal: AbortSignal.timeout(20000),
-  });
-  const body = await response.text();
-  if (response.status === 401 || response.status === 403) {
-    throw new ImportFailure("importTowerStatsKeyError", { status: response.status }, `TowerStats rejected the API key (${response.status}).`);
+async function getAwardedTowerBadges(userId: number, badgeIds: string[]): Promise<BadgeAward[]> {
+  let response: Response;
+  try {
+    response = await fetch("https://towerstats.com/api/check_badge", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ userid: userId, badges: badgeIds.join(",") }),
+      cache: "no-store",
+      signal: AbortSignal.timeout(20000),
+    });
+  } catch (error) {
+    throw new ImportFailure(
+      "importTowerStatsServiceError",
+      undefined,
+      error instanceof Error ? `TowerStats request failed: ${error.message}` : "TowerStats request failed.",
+    );
   }
   if (response.status === 429) {
     throw new ImportFailure("importTowerStatsRateLimit", { status: response.status }, "TowerStats rate limit reached.");
-  }
-  if (response.status === 404) {
-    throw new ImportFailure(
-      "importTowerStatsNotFound",
-      { game: gameCode, reason: getProviderError(body) || "No error details returned" },
-      `TowerStats returned 404 for ${gameCode}.`,
-    );
   }
   if (response.status >= 500) {
     throw new ImportFailure("importTowerStatsServiceError", { status: response.status }, `TowerStats is unavailable (${response.status}).`);
@@ -134,20 +111,11 @@ async function getGameBadges(userId: number, universeId: number, gameCode: GameC
   }
   let payload: unknown;
   try {
-    payload = JSON.parse(body);
+    payload = await response.json();
   } catch {
     throw new ImportFailure("importTowerStatsResponseError", undefined, "TowerStats returned invalid JSON.");
   }
-  return parseBadges(payload);
-}
-
-function normalizeBadgeName(name: string) {
-  return name
-    .normalize("NFKC")
-    .trim()
-    .replace(/^beat the\s+/i, "")
-    .replace(/\s+/g, " ")
-    .toLowerCase();
+  return parseBadgeAwards(payload);
 }
 
 async function getExistingTowerIds(playerId: string) {
@@ -168,8 +136,6 @@ export async function importCompletionsAction(_previous: CompletionImportState, 
   const { language } = await getRequestContext();
   const t = (key: Parameters<typeof translate>[1], values?: Record<string, string | number>) => translate(language, key, values);
   const { user, profile } = await requireSignedInProfile();
-  const apiKey = process.env.TOWERSTATS_API_KEY?.trim();
-  if (!apiKey) return { error: t("importMissingKey") };
 
   const robloxUsername = profile.roblox_username.trim();
   if (robloxUsername.length < 3 || robloxUsername.length > 32) {
@@ -180,91 +146,65 @@ export async function importCompletionsAction(_previous: CompletionImportState, 
     const robloxUserId = await getRobloxUserId(robloxUsername);
     if (robloxUserId === null) return { error: t("importUserNotFound") };
 
-    const gameResults = await Promise.allSettled(
-      GAMES.map(async (game) => ({
-        gameCode: game.code,
-        badges: await getGameBadges(robloxUserId, game.universeId, game.code, apiKey),
-      })),
-    );
-    const gameBadges: Array<{ gameCode: GameCode; badges: Badge[] }> = [];
-    const gameFailures: Array<{ gameCode: GameCode; failure: ImportFailure }> = [];
-    for (const [index, result] of gameResults.entries()) {
-      if (result.status === "fulfilled") {
-        gameBadges.push(result.value);
-      } else if (result.reason instanceof ImportFailure) {
-        gameFailures.push({ gameCode: GAMES[index].code, failure: result.reason });
-      } else {
-        throw result.reason;
-      }
-    }
-
-    const partialFailure = gameFailures.length > 0
-      ? t("importPartialGameSyncFailure", {
-        games: gameFailures
-          .map(({ gameCode, failure }) => `${gameCode}: ${t(failure.messageKey, failure.values)}`)
-          .join(" "),
-      })
-      : undefined;
-    if (gameBadges.length === 0) {
-      return { error: partialFailure ?? t("importError") };
-    }
-
     const supabase = await getSupabaseServer();
-    const { data: towers, error: towerError } = await supabase
-      .from("towers")
-      .select("id,game_code,name");
-    if (towerError) {
-      throw new ImportFailure("importDatabaseError", undefined, `Failed to load tower catalogue (${towerError.code ?? "unknown"}).`);
+    const { data: towerBadges, error: badgeError } = await supabase
+      .from("tower_badges")
+      .select("badge_id,tower_id");
+    if (badgeError) {
+      throw new ImportFailure("importDatabaseError", undefined, `Failed to load tower badge catalog (${badgeError.code ?? "unknown"}).`);
+    }
+    if (!towerBadges?.length) {
+      throw new ImportFailure("importDatabaseError", undefined, "Tower badge catalog is empty.");
     }
 
-    const towerLookup = new Map<string, TowerRow | null>();
-    for (const tower of towers ?? []) {
-      if (typeof tower.id !== "string" || typeof tower.game_code !== "string" || typeof tower.name !== "string") {
-        throw new ImportFailure("importDatabaseError", undefined, "Tower catalogue returned an invalid record.");
+    const towerIdByBadgeId = new Map<string, string>();
+    for (const badge of towerBadges) {
+      if (typeof badge.tower_id !== "string" || !/^\d+$/.test(String(badge.badge_id))) {
+        throw new ImportFailure("importDatabaseError", undefined, "Tower badge catalog returned an invalid record.");
       }
-      const game = GAMES.find((candidate) => candidate.code === tower.game_code);
-      if (!game) {
-        throw new ImportFailure("importDatabaseError", undefined, `Unsupported tower game code: ${tower.game_code}.`);
-      }
-      const row: TowerRow = { id: tower.id, game_code: game.code, name: tower.name };
-      const key = `${row.game_code}:${normalizeBadgeName(row.name)}`;
-      towerLookup.set(key, towerLookup.has(key) ? null : row);
+      towerIdByBadgeId.set(String(badge.badge_id), badge.tower_id);
     }
 
-    const matchedTowerIds = new Set<string>();
+    const awardedBadges = await getAwardedTowerBadges(robloxUserId, [...towerIdByBadgeId.keys()]);
+    const awardedAtByTowerId = new Map<string, string | null>();
     let unmatched = 0;
-    for (const result of gameBadges) {
-      for (const badge of result.badges) {
-        const tower = towerLookup.get(`${result.gameCode}:${normalizeBadgeName(badge.name)}`);
-        if (tower) matchedTowerIds.add(tower.id);
-        else unmatched += 1;
+    for (const badge of awardedBadges) {
+      const towerId = towerIdByBadgeId.get(badge.id);
+      if (!towerId) {
+        unmatched += 1;
+        continue;
+      }
+      const existingAward = awardedAtByTowerId.get(towerId);
+      if (!awardedAtByTowerId.has(towerId) || (!existingAward && badge.completedAt)) {
+        awardedAtByTowerId.set(towerId, badge.completedAt);
       }
     }
-    if (matchedTowerIds.size === 0) {
-      return {
-        error: [t("importNoMatches"), partialFailure].filter(Boolean).join(" "),
-      };
+    if (awardedAtByTowerId.size === 0) {
+      return { error: awardedBadges.length > 0 ? t("importNoMatches") : t("importNoTowerBadgeData") };
     }
 
     const existing = await getExistingTowerIds(user.id);
-    let alreadyRecorded = [...matchedTowerIds].filter((towerId) => existing.has(towerId)).length;
-    let newTowerIds = [...matchedTowerIds].filter((towerId) => !existing.has(towerId));
+    let alreadyRecorded = [...awardedAtByTowerId.keys()].filter((towerId) => existing.has(towerId)).length;
+    let newCompletions = [...awardedAtByTowerId.entries()].filter(([towerId]) => !existing.has(towerId));
+    const now = new Date().toISOString();
 
-    if (newTowerIds.length > 0) {
-      const { error: insertError } = await supabase.from("completions").insert(newTowerIds.map((towerId) => ({
+    if (newCompletions.length > 0) {
+      const { error: insertError } = await supabase.from("completions").insert(newCompletions.map(([towerId, completedAt]) => ({
         player_id: user.id,
         tower_id: towerId,
+        completed_at: completedAt ?? now,
         verified: false,
         proof_url: null,
       })));
       if (insertError?.code === "23505") {
         const latestExisting = await getExistingTowerIds(user.id);
-        const retryTowerIds = newTowerIds.filter((towerId) => !latestExisting.has(towerId));
-        alreadyRecorded += newTowerIds.length - retryTowerIds.length;
-        if (retryTowerIds.length > 0) {
-          const { error: retryError } = await supabase.from("completions").insert(retryTowerIds.map((towerId) => ({
+        const retryCompletions = newCompletions.filter(([towerId]) => !latestExisting.has(towerId));
+        alreadyRecorded += newCompletions.length - retryCompletions.length;
+        if (retryCompletions.length > 0) {
+          const { error: retryError } = await supabase.from("completions").insert(retryCompletions.map(([towerId, completedAt]) => ({
             player_id: user.id,
             tower_id: towerId,
+            completed_at: completedAt ?? now,
             verified: false,
             proof_url: null,
           })));
@@ -272,7 +212,7 @@ export async function importCompletionsAction(_previous: CompletionImportState, 
             throw new ImportFailure("importDatabaseError", undefined, `Failed to save completions (${retryError.code ?? "unknown"}).`);
           }
         }
-        newTowerIds = retryTowerIds;
+        newCompletions = retryCompletions;
       } else if (insertError) {
         throw new ImportFailure("importDatabaseError", undefined, `Failed to save completions (${insertError.code ?? "unknown"}).`);
       }
@@ -282,14 +222,7 @@ export async function importCompletionsAction(_previous: CompletionImportState, 
     revalidatePath("/towers");
     revalidatePath("/admin");
     revalidatePath("/profile");
-    return {
-      ...(partialFailure ? { error: partialFailure } : {}),
-      notice: t("importSuccess", {
-        added: newTowerIds.length,
-        existing: alreadyRecorded,
-        unmatched,
-      }),
-    };
+    return { notice: t("importSuccess", { added: newCompletions.length, existing: alreadyRecorded, unmatched }) };
   } catch (error) {
     console.error("Completion import failed.", {
       error: error instanceof Error ? error.message : "Unknown error",

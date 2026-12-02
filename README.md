@@ -32,7 +32,7 @@
 3. On your profile, use **Sync all badges** to check all three games at once. The website matches TowerStats badge names to tower names.
 4. Matched completions appear immediately in player rankings and tower victor lists. Contact an admin if a report needs correction or removal.
 
-The Vercel project must have the secret environment variable `TOWERSTATS_API_KEY` configured. Apply `202612020003_public_self_reported_completions.sql` from `supabase/migrations` to Supabase so player-reported sync results are public.
+No TowerStats API key is required. In Supabase SQL Editor, run `202612020002_tower_badge_catalog.sql` and then `202612020003_public_self_reported_completions.sql` from `supabase/migrations`. The first migration loads the known tower-badge IDs; the second makes synced completions visible publicly. Both can be run again safely.
 
 ## Tower data
 
@@ -66,7 +66,7 @@ See the [EToH Wiki](https://jtoh.fandom.com/wiki/Eternal_Towers_of_Hell_Wiki), [
 3. Di profil, tekan **Sinkronkan semua badge** untuk memeriksa ketiga game sekaligus. Website mencocokkan nama badge TowerStats dengan nama tower.
 4. Completion yang cocok langsung tampil di peringkat player dan daftar victor tower. Hubungi admin jika ada laporan yang perlu diperbaiki atau dihapus.
 
-Project Vercel harus memiliki environment variable rahasia `TOWERSTATS_API_KEY`. Terapkan migration `202612020003_public_self_reported_completions.sql` dari `supabase/migrations` ke Supabase agar hasil sync tampil untuk publik.
+TowerStats API key tidak diperlukan. Di Supabase SQL Editor, jalankan `202612020002_tower_badge_catalog.sql`, lalu `202612020003_public_self_reported_completions.sql` dari folder `supabase/migrations`. Migration pertama memuat ID badge tower yang diketahui; migration kedua membuat hasil sync terlihat oleh publik. Keduanya aman dijalankan ulang.
 
 ## Data tower
 

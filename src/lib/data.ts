@@ -37,6 +37,7 @@ export type Player = {
   robloxUsername: string;
   bio: string;
   avatarUrl: string | null;
+  bannerUrl: string | null;
   robloxUrl: string | null;
   role: "member" | "admin";
   hardest: string;
@@ -85,7 +86,7 @@ export async function getCommunityData(language: Language = "id"): Promise<Commu
   const [playersResult, towersResult, completionsResult] = await Promise.all([
     supabase
       .from("profiles")
-      .select("id,username,roblox_username,bio,avatar_url,roblox_profile_url,role")
+      .select("id,username,roblox_username,bio,avatar_url,banner_url,roblox_profile_url,role")
       .order("username"),
     supabase
       .from("towers")
@@ -128,6 +129,7 @@ export async function getCommunityData(language: Language = "id"): Promise<Commu
         robloxUsername: profile.roblox_username,
         bio: profile.bio ?? "",
         avatarUrl: profile.avatar_url,
+        bannerUrl: profile.banner_url,
         robloxUrl: profile.roblox_profile_url,
         role: profile.role,
         hardest: completion?.difficulty ?? translate(language, "noCompletion"),

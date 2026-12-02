@@ -36,17 +36,17 @@ export default async function PlayerProfilePage({ params }: { params: Promise<{ 
       </section>
 
       <section className="profile-metrics">
-        <div className="content-card profile-metric"><span className="eyebrow"><span /> {t("hardestCompletion")}</span><strong>{player.hardest}</strong><small>{t("verifiedByAdmin")}</small></div>
+        <div className="content-card profile-metric"><span className="eyebrow"><span /> {t("hardestCompletion")}</span><strong>{player.hardest}</strong><small>{t("selfReportedBy")}</small></div>
         <div className="content-card profile-metric"><span className="eyebrow"><span /> {t("totalCompletions")}</span><strong>{String(player.total).padStart(2, "0")}</strong><small>{t("uniqueTowersCompleted")}</small></div>
         <div className="content-card profile-metric"><span className="eyebrow"><span /> {t("communityRank")}</span><strong>#{String(players.findIndex((entry) => entry.id === player.id) + 1).padStart(2, "0")}</strong><small>{t("rankByHardest")}</small></div>
       </section>
 
       <section className="content-card profile-completions">
-        <div className="card-heading"><div><div className="eyebrow"><span /> {t("completionLog")}</div><h2>{t("victories")}</h2></div><span className="count-pill"><Trophy size={14} /> {t("verifiedCount", { count: player.total })}</span></div>
+        <div className="card-heading"><div><div className="eyebrow"><span /> {t("completionLog")}</div><h2>{t("victories")}</h2></div><span className="count-pill"><Trophy size={14} /> {t("completionCount", { count: player.total })}</span></div>
         <div className="victory-list">
           {towers.filter((tower) => player.completedTowerIds.includes(tower.id)).map((tower) => (
             <Link className="victory-row" href={`/towers/${tower.slug}`} key={tower.id}>
-              <span className="victory-icon"><Mountain size={17} /></span><span><strong>{tower.name}</strong><small>{tower.difficulty} · {t("verifiedClear")}</small></span><ArrowUpRight size={15} />
+              <span className="victory-icon"><Mountain size={17} /></span><span><strong>{tower.name}</strong><small>{tower.difficulty} · {player.selfReportedTowerIds.includes(tower.id) ? t("selfReported") : t("verified")}</small></span><ArrowUpRight size={15} />
             </Link>
           ))}
           {player.completedTowerIds.length === 0 && <div className="empty-state compact-empty"><Trophy size={20} /><strong>{t("noCompletion")}</strong><span>{t("noVerifiedCompletionForPlayer")}</span></div>}

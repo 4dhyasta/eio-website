@@ -44,6 +44,7 @@ export type Player = {
   hardestRank: number;
   total: number;
   completedTowerIds: string[];
+  selfReportedTowerIds: string[];
 };
 
 export type CommunityData = {
@@ -94,15 +95,20 @@ export async function getCommunityData(language: Language = "id"): Promise<Commu
       .order("difficulty_rank", { ascending: false, nullsFirst: false }),
     supabase
       .from("completions")
-      .select("player_id,tower_id,towers(name,difficulty,difficulty_rank)")
-      .eq("verified", true),
+      .select("player_id,tower_id,verified,towers(name,difficulty,difficulty_rank)"),
   ]);
 
   if (playersResult.error) throw new Error(`Gagal memuat player: ${playersResult.error.message}`);
   if (towersResult.error) throw new Error(`Gagal memuat tower: ${towersResult.error.message}`);
   if (completionsResult.error) throw new Error(`Gagal memuat completion: ${completionsResult.error.message}`);
 
-  const completionsByPlayer = new Map<string, { rank: number; difficulty: string; count: number; towerIds: string[] }>();
+  const completionsByPlayer = new Map<string, {
+    rank: number;
+    difficulty: string;
+    count: number;
+    towerIds: string[];
+    selfReportedTowerIds: string[];
+  }>();
   const clearsByTower = new Map<string, number>();
 
   for (const completion of completionsResult.data ?? []) {
@@ -116,6 +122,9 @@ export async function getCommunityData(language: Language = "id"): Promise<Commu
       difficulty: rank > (current?.rank ?? 0) ? `${tower.difficulty} ${rank.toFixed(2)}` : (current?.difficulty ?? `${tower.difficulty} ${rank.toFixed(2)}`),
       count: (current?.count ?? 0) + 1,
       towerIds: [...(current?.towerIds ?? []), completion.tower_id],
+      selfReportedTowerIds: completion.verified
+        ? (current?.selfReportedTowerIds ?? [])
+        : [...(current?.selfReportedTowerIds ?? []), completion.tower_id],
     });
     clearsByTower.set(completion.tower_id, (clearsByTower.get(completion.tower_id) ?? 0) + 1);
   }
@@ -136,6 +145,7 @@ export async function getCommunityData(language: Language = "id"): Promise<Commu
         hardestRank: completion?.rank ?? 0,
         total: completion?.count ?? 0,
         completedTowerIds: completion?.towerIds ?? [],
+        selfReportedTowerIds: completion?.selfReportedTowerIds ?? [],
       };
     })
     .sort((a, b) => b.hardestRank - a.hardestRank || b.total - a.total);

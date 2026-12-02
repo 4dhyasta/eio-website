@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { ArrowUpRight, Crown, ExternalLink, ImagePlus, Save, ShieldCheck, UserRound } from "lucide-react";
 import { AppShell, AdminBadge } from "@/components/app-shell";
-import { CompletionImportForm } from "@/components/completion-import-form";
+import { CompletionClaimForm } from "@/components/completion-claim-form";
 import { ProfileMediaForm } from "@/components/profile-media-form";
 import { SectionHeading } from "@/components/section-heading";
 import { signOutAction } from "@/lib/actions/auth";
 import { deleteOwnPendingCompletionAction, updateLanguageAction, updateProfileAction } from "@/lib/actions/profile";
 import { getRequestContext } from "@/lib/i18n";
+import { GAMES } from "@/lib/games";
 import { translate, type Language } from "@/lib/messages";
 import { getSupabaseServer, isSupabaseConfigured } from "@/lib/supabase/server";
 
@@ -22,31 +23,49 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
   }
   const { profile } = signedIn;
   const supabase = await getSupabaseServer();
-  const { data: completionRows, error: completionError } = await supabase
-    .from("completions")
-    .select("id,tower_id,completed_at,verified")
-    .eq("player_id", profile.id)
-    .order("completed_at", { ascending: false });
-  if (completionError) throw new Error(`Gagal memuat completion profil: ${completionError.message}`);
-
-  const ownCompletions = completionRows ?? [];
-  const completionTowerIds = [...new Set(ownCompletions.map((completion) => completion.tower_id))];
-  const towerById = new Map<string, { slug: string; name: string; game: string; difficulty: string }>();
-  if (completionTowerIds.length > 0) {
-    const { data: completionTowers, error: towerError } = await supabase
+  const [completionResult, towerResult, badgeResult] = await Promise.all([
+    supabase
+      .from("completions")
+      .select("id,tower_id,completed_at,verified")
+      .eq("player_id", profile.id)
+      .order("completed_at", { ascending: false }),
+    supabase
       .from("towers")
-      .select("id,slug,name,game,difficulty")
-      .in("id", completionTowerIds);
-    if (towerError) throw new Error(`Gagal memuat daftar tower profil: ${towerError.message}`);
-    for (const tower of completionTowers ?? []) {
-      towerById.set(tower.id, {
-        slug: tower.slug,
-        name: tower.name,
-        game: tower.game,
-        difficulty: tower.difficulty,
-      });
-    }
+      .select("id,slug,name,game_code,difficulty")
+      .order("game_code")
+      .order("name"),
+    supabase
+      .from("tower_badges")
+      .select("tower_id,badge_id"),
+  ]);
+  if (completionResult.error) throw new Error(`Gagal memuat completion profil: ${completionResult.error.message}`);
+  if (towerResult.error) throw new Error(`Gagal memuat katalog tower: ${towerResult.error.message}`);
+  if (badgeResult.error) throw new Error(`Gagal memuat katalog badge Roblox: ${badgeResult.error.message}`);
+
+  const ownCompletions = completionResult.data ?? [];
+  const completedTowerIds = new Set(ownCompletions.map((completion) => completion.tower_id));
+  const towerById = new Map<string, { slug: string; name: string; game: string; difficulty: string }>();
+  const badgeIdByTower = new Map<string, string>();
+  for (const badge of badgeResult.data ?? []) {
+    badgeIdByTower.set(badge.tower_id, String(badge.badge_id));
   }
+  const claimTowers = (towerResult.data ?? []).flatMap((tower) => {
+    const game = GAMES.find((candidate) => candidate.code === tower.game_code);
+    if (!game) throw new Error(`Kode game tower tidak didukung: ${tower.game_code}.`);
+    towerById.set(tower.id, {
+      slug: tower.slug,
+      name: tower.name,
+      game: game.code,
+      difficulty: tower.difficulty,
+    });
+    if (completedTowerIds.has(tower.id)) return [];
+    return [{
+      id: tower.id,
+      name: tower.name,
+      gameCode: game.code,
+      badgeId: badgeIdByTower.get(tower.id) ?? null,
+    }];
+  });
 
   return (
     <AppShell>
@@ -88,8 +107,8 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
         </form>
       </section>
       <section className="content-card settings-card import-card">
-        <div className="settings-title"><div className="settings-icon"><ShieldCheck size={17} /></div><div><h2>{t("importTitle")}</h2><p>{t("importDescription")}</p></div></div>
-        <CompletionImportForm language={language} />
+        <div className="settings-title"><div className="settings-icon"><ShieldCheck size={17} /></div><div><h2>{t("claimCompletionTitle")}</h2><p>{t("claimCompletionDescription")}</p></div></div>
+        <CompletionClaimForm language={language} towers={claimTowers} />
       </section>
       <section className="content-card settings-card private-completions-card">
         <div className="settings-title"><div className="settings-icon"><ShieldCheck size={17} /></div><div><h2>{t("myCompletions")}</h2><p>{t("myCompletionsDescription")}</p></div></div>
@@ -109,12 +128,12 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
                     <small>{new Date(completion.completed_at).toLocaleDateString(language === "id" ? "id-ID" : "en-US")}</small>
                   </div>
                   <span className={`private-completion-status${completion.verified ? " verified" : ""}`}>
-                    {completion.verified ? t("verified") : t("pending")}
+                    {completion.verified ? t("verified") : t("selfReported")}
                   </span>
                   {!completion.verified && (
                     <form action={deleteOwnPendingCompletionAction}>
                       <input type="hidden" name="completionId" value={completion.id} />
-                      <button className="private-completion-delete" type="submit">{t("deletePendingCompletion")}</button>
+                      <button className="private-completion-delete" type="submit">{t("deleteCompletion")}</button>
                     </form>
                   )}
                 </article>

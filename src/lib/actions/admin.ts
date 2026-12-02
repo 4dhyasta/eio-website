@@ -60,7 +60,8 @@ export async function saveTowerAction(formData: FormData) {
 }
 
 export async function saveCompletionAction(formData: FormData) {
-  const { user } = await requireAdminProfile();
+  await requireAdminProfile();
+  const completionId = requiredText(formData, "completionId", "Completion ID");
   const playerId = requiredText(formData, "playerId", "Player");
   const towerId = requiredText(formData, "towerId", "Tower");
   const completedAtInput = String(formData.get("completedAt") ?? "");
@@ -86,14 +87,9 @@ export async function saveCompletionAction(formData: FormData) {
     tower_id: towerId,
     completed_at: completedAt,
     proof_url: proofUrl || null,
-    verified: true,
-    created_by: user.id,
     updated_at: new Date().toISOString(),
   };
-  const completionId = String(formData.get("completionId") ?? "").trim();
-  const result = completionId
-    ? await supabase.from("completions").update(payload).eq("id", completionId).select("id").single()
-    : await supabase.from("completions").upsert(payload, { onConflict: "player_id,tower_id" }).select("id").single();
+  const result = await supabase.from("completions").update(payload).eq("id", completionId).select("id").single();
   if (result.error) throw new Error(`Gagal menyimpan completion: ${result.error.message}`);
 
   revalidatePath("/");

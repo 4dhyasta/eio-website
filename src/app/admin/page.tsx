@@ -41,7 +41,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       {(params.towerSaved || params.completionSaved || params.completionDeleted || params.playerSaved) && <div className="success-notice"><Check size={16} /> {t("changesSaved")}</div>}
       <div className="admin-warning"><AlertTriangle size={17} /><span>{t("towerDataWarning")}</span></div>
 
-      <div className="admin-grid">
+      <div className="admin-grid admin-grid-single">
         <section className="content-card admin-card">
           <div className="card-heading"><div><div className="eyebrow"><span /> {t("towerCatalog")}</div><h2><Mountain size={18} /> {t("towerList")}</h2></div><span className="count-pill">{t("towersCount", { count: towers.length })}</span></div>
           <details className="admin-add-tower">
@@ -69,18 +69,6 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           )}
         </section>
 
-        <section className="content-card admin-card">
-          <div className="card-heading"><div><div className="eyebrow"><span /> {t("completionReview")}</div><h2><ShieldCheck size={18} /> {t("recordVerifiedCompletion")}</h2></div></div>
-          <form action={saveCompletionAction} className="form-stack">
-            <label className="field"><span>{t("player")}</span><select className="text-input" name="playerId" required defaultValue=""><option value="" disabled>{t("chooseRegisteredPlayer")}</option>{players.map((player) => <option value={player.id} key={player.id}>{player.username} (@{player.robloxUsername})</option>)}</select></label>
-            <label className="field"><span>{t("tower")}</span><select className="text-input" name="towerId" required defaultValue=""><option value="" disabled>{t("chooseTower")}</option>{towers.map((tower) => <option value={tower.id} key={tower.id}>{tower.gameCode} · {tower.name} · {tower.difficulty} {tower.difficultyRank?.toFixed(2)}</option>)}</select></label>
-            <label className="field"><span>{t("completionDate")}</span><input className="text-input" type="date" name="completedAt" /></label>
-            <label className="field"><span>{t("proofLinkOptional")}</span><input className="text-input" type="url" name="proofUrl" placeholder="https://..." /></label>
-            <label className="admin-checkbox"><input type="checkbox" required /> {t("completionChecked")}</label>
-            <button type="submit" className="button button-primary full-button"><ShieldCheck size={15} /> {t("verifyCompletion")}</button>
-          </form>
-          <div className="admin-note"><Crown size={15} /><span>{t("adminRoleNote")}</span></div>
-        </section>
       </div>
 
       <section className="content-card admin-player-list">
@@ -106,7 +94,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           return (
             <details className="admin-edit-details" key={completion.id}>
               <summary className="admin-item">
-                <span><b>{player?.username ?? t("playerNotFound")} → {tower?.name ?? t("towerNotFound")}</b><small>{completion.verified ? t("verified") : t("pending")} · {new Date(completion.completed_at).toLocaleDateString(language === "id" ? "id-ID" : "en-US")}</small></span>
+                <span><b>{player?.username ?? t("playerNotFound")} → {tower?.name ?? t("towerNotFound")}</b><small>{completion.verified ? t("verified") : t("selfReported")} · {new Date(completion.completed_at).toLocaleDateString(language === "id" ? "id-ID" : "en-US")}</small></span>
                 <span className="edit-label">{t("edit")}</span>
               </summary>
               <form action={saveCompletionAction} className="admin-edit-form form-stack">

@@ -5,12 +5,12 @@ import { CompletionImportForm } from "@/components/completion-import-form";
 import { ProfileMediaForm } from "@/components/profile-media-form";
 import { SectionHeading } from "@/components/section-heading";
 import { signOutAction } from "@/lib/actions/auth";
-import { updateLanguageAction, updateProfileAction } from "@/lib/actions/profile";
+import { deleteOwnPendingCompletionAction, updateLanguageAction, updateProfileAction } from "@/lib/actions/profile";
 import { getRequestContext } from "@/lib/i18n";
 import { translate, type Language } from "@/lib/messages";
-import { isSupabaseConfigured } from "@/lib/supabase/server";
+import { getSupabaseServer, isSupabaseConfigured } from "@/lib/supabase/server";
 
-export default async function ProfilePage({ searchParams }: { searchParams: Promise<{ saved?: string; access?: string; setup?: string; languageSaved?: string }> }) {
+export default async function ProfilePage({ searchParams }: { searchParams: Promise<{ saved?: string; access?: string; setup?: string; languageSaved?: string; completionDeleted?: string }> }) {
   const params = await searchParams;
   const { signedIn, language } = await getRequestContext();
   const t = (key: Parameters<typeof translate>[1]) => translate(language, key);
@@ -21,12 +21,39 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
     return <AppShell><SectionHeading eyebrow={t("yourSpace")} title={t("profile")} description={t("loginToManageProfile")} /><div className="content-card setup-card"><UserRound size={20} /><strong>{t("loginToContinue")}</strong><p>{t("ownerOnlyProfile")}</p><Link className="button button-primary" href="/login">{t("login")} <ArrowUpRight size={14} /></Link></div></AppShell>;
   }
   const { profile } = signedIn;
+  const supabase = await getSupabaseServer();
+  const { data: completionRows, error: completionError } = await supabase
+    .from("completions")
+    .select("id,tower_id,completed_at,verified")
+    .eq("player_id", profile.id)
+    .order("completed_at", { ascending: false });
+  if (completionError) throw new Error(`Gagal memuat completion profil: ${completionError.message}`);
+
+  const ownCompletions = completionRows ?? [];
+  const completionTowerIds = [...new Set(ownCompletions.map((completion) => completion.tower_id))];
+  const towerById = new Map<string, { slug: string; name: string; game: string; difficulty: string }>();
+  if (completionTowerIds.length > 0) {
+    const { data: completionTowers, error: towerError } = await supabase
+      .from("towers")
+      .select("id,slug,name,game,difficulty")
+      .in("id", completionTowerIds);
+    if (towerError) throw new Error(`Gagal memuat daftar tower profil: ${towerError.message}`);
+    for (const tower of completionTowers ?? []) {
+      towerById.set(tower.id, {
+        slug: tower.slug,
+        name: tower.name,
+        game: tower.game,
+        difficulty: tower.difficulty,
+      });
+    }
+  }
 
   return (
     <AppShell>
       <SectionHeading eyebrow={t("yourSpace")} title={t("profileSettings")} description={t("profileSettingsDescription")} action={profile.role === "admin" ? <Link className="button button-outline" href="/admin"><Crown size={15} /> {t("adminConsole")} <ArrowUpRight size={14} /></Link> : undefined} />
       {params.saved && <div className="success-notice"><ShieldCheck size={16} /> {t("profileSaved")}</div>}
       {params.languageSaved && <div className="success-notice"><ShieldCheck size={16} /> {t("languageSaved")}</div>}
+      {params.completionDeleted && <div className="success-notice"><ShieldCheck size={16} /> {t("completionDeleted")}</div>}
       {params.access && <div className="form-error">{t("adminAccessDenied")}</div>}
       <section className="content-card settings-card">
         <div className="settings-title"><div className="settings-icon"><UserRound size={17} /></div><div><h2>{t("publicIdentity")}</h2><p>{t("publicIdentityDescription")}</p></div></div>
@@ -63,6 +90,38 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
       <section className="content-card settings-card import-card">
         <div className="settings-title"><div className="settings-icon"><ShieldCheck size={17} /></div><div><h2>{t("importTitle")}</h2><p>{t("importDescription")}</p></div></div>
         <CompletionImportForm language={language} />
+      </section>
+      <section className="content-card settings-card private-completions-card">
+        <div className="settings-title"><div className="settings-icon"><ShieldCheck size={17} /></div><div><h2>{t("myCompletions")}</h2><p>{t("myCompletionsDescription")}</p></div></div>
+        {ownCompletions.length === 0 ? (
+          <p className="private-completions-empty">{t("noPrivateCompletions")}</p>
+        ) : (
+          <div className="private-completions-list">
+            {ownCompletions.map((completion) => {
+              const tower = towerById.get(completion.tower_id);
+              return (
+                <article className="private-completion-row" key={completion.id}>
+                  <div className="private-completion-info">
+                    {tower
+                      ? <Link href={`/towers/${tower.slug}`}>{tower.name}</Link>
+                      : <strong>{t("towerNotFound")}</strong>}
+                    <small>{tower ? `${tower.game} · ${tower.difficulty}` : t("towerNotFound")}</small>
+                    <small>{new Date(completion.completed_at).toLocaleDateString(language === "id" ? "id-ID" : "en-US")}</small>
+                  </div>
+                  <span className={`private-completion-status${completion.verified ? " verified" : ""}`}>
+                    {completion.verified ? t("verified") : t("pending")}
+                  </span>
+                  {!completion.verified && (
+                    <form action={deleteOwnPendingCompletionAction}>
+                      <input type="hidden" name="completionId" value={completion.id} />
+                      <button className="private-completion-delete" type="submit">{t("deletePendingCompletion")}</button>
+                    </form>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        )}
       </section>
       <form action={signOutAction} className="signout-form"><button type="submit">{t("logout")}</button></form>
     </AppShell>

@@ -18,6 +18,7 @@ type ImportErrorKey =
   | "importTowerStatsRateLimit"
   | "importTowerStatsServiceError"
   | "importTowerStatsRequestError"
+  | "importTowerStatsNotFound"
   | "importTowerStatsResponseError"
   | "importDatabaseError";
 
@@ -87,7 +88,7 @@ async function getRobloxUserId(username: string): Promise<number | null> {
   return user.id;
 }
 
-async function getGameBadges(userId: number, universeId: number, apiKey: string): Promise<Badge[]> {
+async function getGameBadges(userId: number, universeId: number, gameCode: GameCode, apiKey: string): Promise<Badge[]> {
   const response = await fetch("https://api.towerstats.com/api/game_badges", {
     method: "POST",
     headers: { "content-type": "application/json", apiKey },
@@ -100,6 +101,13 @@ async function getGameBadges(userId: number, universeId: number, apiKey: string)
   }
   if (response.status === 429) {
     throw new ImportFailure("importTowerStatsRateLimit", { status: response.status }, "TowerStats rate limit reached.");
+  }
+  if (response.status === 404) {
+    throw new ImportFailure(
+      "importTowerStatsNotFound",
+      { game: gameCode },
+      `TowerStats returned 404 for ${gameCode}.`,
+    );
   }
   if (response.status >= 500) {
     throw new ImportFailure("importTowerStatsServiceError", { status: response.status }, `TowerStats is unavailable (${response.status}).`);
@@ -147,7 +155,7 @@ export async function importCompletionsAction(_previous: CompletionImportState, 
     const gameBadges = await Promise.all(
       GAMES.map(async (game) => ({
         gameCode: game.code,
-        badges: await getGameBadges(robloxUserId, game.universeId, apiKey),
+        badges: await getGameBadges(robloxUserId, game.universeId, game.code, apiKey),
       })),
     );
     const supabase = await getSupabaseServer();
@@ -218,6 +226,7 @@ export async function importCompletionsAction(_previous: CompletionImportState, 
     revalidatePath("/players");
     revalidatePath("/towers");
     revalidatePath("/admin");
+    revalidatePath("/profile");
     return {
       notice: t("importSuccess", {
         added: newTowerIds.length,

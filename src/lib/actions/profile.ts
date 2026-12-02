@@ -92,6 +92,30 @@ export async function updateLanguageAction(formData: FormData) {
   redirect(returnTo);
 }
 
+export async function deleteOwnPendingCompletionAction(formData: FormData) {
+  const { user } = await requireSignedInProfile();
+  const completionId = String(formData.get("completionId") ?? "").trim();
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(completionId)) {
+    throw new Error("ID completion tidak valid.");
+  }
+
+  const supabase = await getSupabaseServer();
+  const { data, error } = await supabase
+    .from("completions")
+    .delete()
+    .eq("id", completionId)
+    .eq("player_id", user.id)
+    .eq("verified", false)
+    .select("id")
+    .maybeSingle();
+  if (error) throw new Error(`Gagal menghapus completion: ${error.message}`);
+  if (!data) throw new Error("Completion tidak ditemukan atau sudah diverifikasi.");
+
+  revalidatePath("/profile");
+  revalidatePath("/admin");
+  redirect("/profile?completionDeleted=1");
+}
+
 function getOwnMediaPath(url: string | null, userId: string) {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   if (!url || !supabaseUrl) return null;

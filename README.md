@@ -23,20 +23,20 @@
 - **Tower List** with tower difficulties, community-reported victors, and links to the Roblox games.
 - **Profiles** with a bio, Roblox profile link, profile picture, and banner.
 - **English and Indonesian** language options.
-- A community-maintained Roblox badge catalog and a self-reported completion tracker. Reports appear immediately; admins can remove incorrect entries.
+- One-click TowerStats badge sync across EToH, TEA, and CSCD. Matching tower completions appear immediately; admins can remove incorrect entries.
 
 ## How to use
 
 1. Sign up with a website username, Roblox username, and a password used only for eio-website. Never provide your Roblox password.
 2. Update your profile and optionally upload a PNG/JPG profile picture or banner.
-3. On your profile, select the towers you have completed. The linked Roblox badge catalog can help you identify a tower; completion reports are not automatically verified by Roblox.
-4. Reports appear immediately in player rankings and tower victor lists. Include an optional proof link, and contact an admin if a report needs correction or removal.
+3. On your profile, use **Sync all badges** to check all three games at once. The website matches TowerStats badge names to tower names.
+4. Matched completions appear immediately in player rankings and tower victor lists. Contact an admin if a report needs correction or removal.
 
-Before deploying this tracker, apply `202612020002_tower_badge_catalog.sql` and `202612020003_public_self_reported_completions.sql` from `supabase/migrations` to your Supabase project.
+The Vercel project must have the secret environment variable `TOWERSTATS_API_KEY` configured. Apply `202612020003_public_self_reported_completions.sql` from `supabase/migrations` to Supabase so player-reported sync results are public.
 
 ## Tower data
 
-Tower names and difficulties are based on [SCLP Towers](https://sclp.pro/?page=towers). The badge catalog is provided as a reference only; completion reports are self-reported and are not automatically verified by Roblox.
+Tower names and difficulties are based on [SCLP Towers](https://sclp.pro/?page=towers). TowerStats badges are matched to this catalog by game and normalized tower name.
 
 See the [EToH Wiki](https://jtoh.fandom.com/wiki/Eternal_Towers_of_Hell_Wiki), [TEA Wiki](https://pom2.fandom.com/wiki/The_Eternal_Abyss), and [CSCD Wiki](https://cscdroblox.fandom.com/wiki/Caleb%27s_Soul_Crushing_Domain) for more information.
 
@@ -57,19 +57,19 @@ See the [EToH Wiki](https://jtoh.fandom.com/wiki/Eternal_Towers_of_Hell_Wiki), [
 - **Tower List** dengan difficulty tower, victor yang dilaporkan komunitas, dan tautan ke game Roblox.
 - **Profil** dengan bio, tautan profil Roblox, foto profil, dan banner.
 - Pilihan bahasa **English dan Indonesia**.
-- Katalog badge Roblox sebagai referensi dan tracker completion mandiri. Laporan langsung tampil; admin dapat menghapus data yang keliru.
+- Sinkronisasi badge TowerStats sekali klik untuk EToH, TEA, dan CSCD. Completion tower yang cocok langsung tampil; admin dapat menghapus data yang keliru.
 
 ## Cara menggunakan
 
 1. Daftar dengan username web, username Roblox, dan password khusus untuk eio-website. Jangan pernah memberikan password Roblox.
 2. Lengkapi profil dan, bila perlu, unggah foto profil atau banner PNG/JPG.
-3. Di profil, pilih tower yang sudah kamu selesaikan. Katalog badge Roblox yang tertaut dapat membantu mengenali tower; laporan completion tidak diverifikasi otomatis oleh Roblox.
-4. Laporan langsung masuk ke peringkat player dan daftar victor tower. Sertakan tautan bukti bila ada, dan hubungi admin jika laporan perlu diperbaiki atau dihapus.
+3. Di profil, tekan **Sinkronkan semua badge** untuk memeriksa ketiga game sekaligus. Website mencocokkan nama badge TowerStats dengan nama tower.
+4. Completion yang cocok langsung tampil di peringkat player dan daftar victor tower. Hubungi admin jika ada laporan yang perlu diperbaiki atau dihapus.
 
-Sebelum tracker ini digunakan, terapkan migration `202612020002_tower_badge_catalog.sql` dan `202612020003_public_self_reported_completions.sql` dari `supabase/migrations` ke project Supabase.
+Project Vercel harus memiliki environment variable rahasia `TOWERSTATS_API_KEY`. Terapkan migration `202612020003_public_self_reported_completions.sql` dari `supabase/migrations` ke Supabase agar hasil sync tampil untuk publik.
 
 ## Data tower
 
-Nama dan difficulty tower mengacu pada [SCLP Towers](https://sclp.pro/?page=towers). Katalog badge hanya sebagai referensi; laporan completion dibuat sendiri oleh pemain dan tidak diverifikasi otomatis oleh Roblox.
+Nama dan difficulty tower mengacu pada [SCLP Towers](https://sclp.pro/?page=towers). Badge TowerStats dicocokkan dengan katalog berdasarkan game dan nama tower yang dinormalisasi.
 
 Lihat [EToH Wiki](https://jtoh.fandom.com/wiki/Eternal_Towers_of_Hell_Wiki), [TEA Wiki](https://pom2.fandom.com/wiki/The_Eternal_Abyss), dan [CSCD Wiki](https://cscdroblox.fandom.com/wiki/Caleb%27s_Soul_Crushing_Domain) untuk informasi lebih lanjut.

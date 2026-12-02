@@ -4,8 +4,6 @@ import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireSignedInProfile } from "@/lib/auth";
-import { getRequestContext } from "@/lib/i18n";
-import { translate } from "@/lib/messages";
 import { getSupabaseServer, isSupabaseConfigured } from "@/lib/supabase/server";
 
 const PROFILE_MEDIA_BUCKET = "profile-media";
@@ -116,75 +114,6 @@ export async function deleteOwnPendingCompletionAction(formData: FormData) {
   revalidatePath("/profile");
   revalidatePath("/admin");
   redirect("/profile?completionDeleted=1");
-}
-
-export type CompletionClaimState = { error?: string; notice?: string };
-
-export async function submitOwnCompletionsAction(
-  _previous: CompletionClaimState,
-  formData: FormData,
-): Promise<CompletionClaimState> {
-  void _previous;
-  const { language } = await getRequestContext();
-  const t = (key: Parameters<typeof translate>[1], values?: Record<string, string | number>) =>
-    translate(language, key, values);
-  const { user } = await requireSignedInProfile();
-  const towerIds = [...new Set(formData.getAll("towerIds").map((value) => String(value).trim()))];
-  if (towerIds.length === 0) return { error: t("claimSelectTower") };
-  if (towerIds.length > 100 || towerIds.some((id) => !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id))) {
-    return { error: t("claimInvalidSelection") };
-  }
-
-  const proofUrl = String(formData.get("proofUrl") ?? "").trim();
-  if (proofUrl) {
-    try {
-      const parsedUrl = new URL(proofUrl);
-      if (!["http:", "https:"].includes(parsedUrl.protocol) || proofUrl.length > 2048) {
-        return { error: t("claimInvalidProof") };
-      }
-    } catch {
-      return { error: t("claimInvalidProof") };
-    }
-  }
-
-  const supabase = await getSupabaseServer();
-  const { data: towers, error: towerError } = await supabase
-    .from("towers")
-    .select("id")
-    .in("id", towerIds);
-  if (towerError) {
-    console.error("Could not validate completion claim towers.", { code: towerError.code });
-    return { error: t("claimSaveFailed") };
-  }
-  if ((towers ?? []).length !== towerIds.length) return { error: t("claimInvalidSelection") };
-
-  const { data, error } = await supabase
-    .from("completions")
-    .upsert(
-      towerIds.map((towerId) => ({
-        player_id: user.id,
-        tower_id: towerId,
-        proof_url: proofUrl || null,
-        verified: false,
-      })),
-      { onConflict: "player_id,tower_id", ignoreDuplicates: true },
-    )
-    .select("id");
-  if (error) {
-    console.error("Could not save self-reported completion claims.", { code: error.code });
-    return { error: t("claimSaveFailed") };
-  }
-
-  const added = data?.length ?? 0;
-  const existing = towerIds.length - added;
-  revalidatePath("/");
-  revalidatePath("/players");
-  revalidatePath("/towers");
-  revalidatePath("/profile");
-  revalidatePath("/admin");
-
-  if (added === 0) return { notice: t("claimAllAlreadyExists") };
-  return { notice: t("claimSuccess", { added, existing }) };
 }
 
 function getOwnMediaPath(url: string | null, userId: string) {

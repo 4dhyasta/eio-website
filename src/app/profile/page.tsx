@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Crown, ExternalLink, ImagePlus, Save, ShieldCheck, UserRound } from "lucide-react";
 import { AppShell, AdminBadge } from "@/components/app-shell";
-import { CompletionClaimForm } from "@/components/completion-claim-form";
+import { CompletionImportForm } from "@/components/completion-import-form";
 import { ProfileMediaForm } from "@/components/profile-media-form";
 import { SectionHeading } from "@/components/section-heading";
 import { signOutAction } from "@/lib/actions/auth";
@@ -23,7 +23,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
   }
   const { profile } = signedIn;
   const supabase = await getSupabaseServer();
-  const [completionResult, towerResult, badgeResult] = await Promise.all([
+  const [completionResult, towerResult] = await Promise.all([
     supabase
       .from("completions")
       .select("id,tower_id,completed_at,verified")
@@ -34,22 +34,13 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
       .select("id,slug,name,game_code,difficulty")
       .order("game_code")
       .order("name"),
-    supabase
-      .from("tower_badges")
-      .select("tower_id,badge_id"),
   ]);
   if (completionResult.error) throw new Error(`Gagal memuat completion profil: ${completionResult.error.message}`);
   if (towerResult.error) throw new Error(`Gagal memuat katalog tower: ${towerResult.error.message}`);
-  if (badgeResult.error) throw new Error(`Gagal memuat katalog badge Roblox: ${badgeResult.error.message}`);
 
   const ownCompletions = completionResult.data ?? [];
-  const completedTowerIds = new Set(ownCompletions.map((completion) => completion.tower_id));
   const towerById = new Map<string, { slug: string; name: string; game: string; difficulty: string }>();
-  const badgeIdByTower = new Map<string, string>();
-  for (const badge of badgeResult.data ?? []) {
-    badgeIdByTower.set(badge.tower_id, String(badge.badge_id));
-  }
-  const claimTowers = (towerResult.data ?? []).flatMap((tower) => {
+  for (const tower of towerResult.data ?? []) {
     const game = GAMES.find((candidate) => candidate.code === tower.game_code);
     if (!game) throw new Error(`Kode game tower tidak didukung: ${tower.game_code}.`);
     towerById.set(tower.id, {
@@ -58,14 +49,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
       game: game.code,
       difficulty: tower.difficulty,
     });
-    if (completedTowerIds.has(tower.id)) return [];
-    return [{
-      id: tower.id,
-      name: tower.name,
-      gameCode: game.code,
-      badgeId: badgeIdByTower.get(tower.id) ?? null,
-    }];
-  });
+  }
 
   return (
     <AppShell>
@@ -107,8 +91,8 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
         </form>
       </section>
       <section className="content-card settings-card import-card">
-        <div className="settings-title"><div className="settings-icon"><ShieldCheck size={17} /></div><div><h2>{t("claimCompletionTitle")}</h2><p>{t("claimCompletionDescription")}</p></div></div>
-        <CompletionClaimForm language={language} towers={claimTowers} />
+        <div className="settings-title"><div className="settings-icon"><ShieldCheck size={17} /></div><div><h2>{t("importTitle")}</h2><p>{t("importDescription")}</p></div></div>
+        <CompletionImportForm language={language} />
       </section>
       <section className="content-card settings-card private-completions-card">
         <div className="settings-title"><div className="settings-icon"><ShieldCheck size={17} /></div><div><h2>{t("myCompletions")}</h2><p>{t("myCompletionsDescription")}</p></div></div>
